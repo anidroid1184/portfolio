@@ -2,7 +2,7 @@ import type { Text } from './projects';
 
 export const LINKS = {
   github: 'https://github.com/anidroid1184',
-  linkedin: 'https://linkedin.com/in/juan-sebastian-valencia-embedded',
+  linkedin: 'https://www.linkedin.com/in/juan-valencia-londo%C3%B1o',
   email: 'valencialondonojuansebastian@gmail.com',
 } as const;
 
