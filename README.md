@@ -4,6 +4,14 @@ Portafolio personal presentado como una placa de circuito en 3D. Cada componente
 
 **En línea:** https://anidroid1184.github.io/portfolio/
 
+![Portada del portafolio](docs/captura.jpg)
+
+## Por qué existe
+
+Un portafolio de ingeniería electrónica debería sentirse como electrónica. En vez de una lista de enlaces, los proyectos son piezas de una misma placa que se pueden tocar, y cada uno explica qué hace, cómo está hecho y en qué estado va.
+
+## Qué hace
+
 - Cinco secciones con menú fijo: inicio, experiencia, proyectos, sobre mí y contacto.
 - Los proyectos van en tarjetas: los nuevos primero, con su demo a un toque, y luego electrónica y otros. Cada detalle dice qué hace, cómo está hecho y en qué estado va. Al abrir una, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
 - Cada detalle tiene su propio enlace, por ejemplo `/portfolio/#pid`.
@@ -11,18 +19,18 @@ Portafolio personal presentado como una placa de circuito en 3D. Cada componente
 - Español e inglés.
 - Respeta la preferencia de movimiento reducido y sigue siendo legible si el navegador no tiene WebGL.
 
-## Desarrollo
+## Instalar y ejecutar
 
-Necesita Node 22.
+Necesitas [Git](https://git-scm.com) y [Node.js](https://nodejs.org) 22.
 
 ```bash
+git clone https://github.com/anidroid1184/portfolio.git
+cd portfolio
 npm ci
 npm start      # http://localhost:4200
 npm test       # pruebas con Vitest
 npm run build  # queda en dist/
 ```
-
-Cada push a `main` publica la página con GitHub Actions.
 
 ## Dónde está cada cosa
 
@@ -40,5 +48,19 @@ Cada push a `main` publica la página con GitHub Actions.
 
 - **A la lista "Más proyectos":** agrega un elemento a `BOM` en `projects.ts`.
 - **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su dibujo en `signal-art.ts` y su modelo en `parts.ts` y su pista en `layout.ts`.
+
+## Haz tu propia versión
+
+1. Haz un fork y activa los flujos en la pestaña **Actions**.
+2. Cambia los textos de `profile.ts` y `projects.ts`, y las imágenes de `public/`.
+3. Haz push a `main`. GitHub Actions compila la página y la deja en la rama `gh-pages`.
+4. En **Settings > Pages**, elige **Deploy from a branch**, la rama `gh-pages` y la carpeta `/ (root)`.
+
+La página queda en `https://tu-usuario.github.io/nombre-del-repositorio/`.
+
+## Planes a futuro
+
+- [ ] Seguir mejorando el diseño.
+- [ ] Sumar los proyectos nuevos y sus demos a medida que salgan.
 
 Hecho con Angular y [three.js](https://threejs.org).
