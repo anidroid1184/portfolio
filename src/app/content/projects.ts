@@ -210,6 +210,7 @@ export const GROUPS: ProjectGroup[] = [
         ],
         stack: ['JavaScript', 'Ladder', 'SVG'],
         code: GH + 'openplc-lab',
+        demo: PAGES + 'openplc-lab/',
       },
       {
         id: 'embedded',
