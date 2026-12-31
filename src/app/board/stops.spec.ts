@@ -26,10 +26,10 @@ describe('stopProgress', () => {
   });
 
   it('la vista de proyectos cambia con la categoría y las demás no', () => {
-    const targets = (['hardware', 'learning', 'products', 'more'] as const).map((g) =>
+    const targets = (['new', 'hardware', 'more'] as const).map((g) =>
       sectionView('projects', g).target.join(),
     );
-    expect(new Set(targets).size).toBe(4);
+    expect(new Set(targets).size).toBe(3);
     for (const id of SECTIONS.filter((s) => s !== 'projects')) {
       expect(sectionView(id, 'hardware')).toEqual(sectionView(id, 'more'));
     }

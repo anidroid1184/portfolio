@@ -14,9 +14,10 @@ export type ProjectId =
   | 'plc'
   | 'embedded'
   | 'sobremesa'
+  | 'tx'
   | 'solar';
 
-export type GroupId = 'hardware' | 'learning' | 'products' | 'more';
+export type GroupId = 'new' | 'hardware' | 'more';
 
 /** Todo lo que se puede tocar en la placa: proyectos, el chip central y las memorias. */
 export type PartId = ProjectId | 'about' | 'bom';
@@ -35,9 +36,8 @@ export interface View {
 }
 
 const GROUP_VIEWS: Record<GroupId, View> = {
+  new: { target: [6, 0, 12], distance: 42, azimuth: -20, elevation: 36, offset: 0 },
   hardware: { target: [2, 0, -12], distance: 46, azimuth: 18, elevation: 38, offset: 0 },
-  learning: { target: [6, 0, 13], distance: 36, azimuth: -20, elevation: 34, offset: 0 },
-  products: { target: [-12, 0, 3], distance: 42, azimuth: 34, elevation: 34, offset: 0 },
   more: { target: [14, 0, 0], distance: 24, azimuth: 30, elevation: 44, offset: 0 },
 };
 
@@ -75,6 +75,7 @@ export const PROJECT_VIEWS: Record<ProjectId, View> = {
   plc: { target: [6, 2.6, 16], distance: 23, azimuth: 22, elevation: 24, offset: 1 },
   embedded: { target: [19.5, 0.6, 16], distance: 23, azimuth: -14, elevation: 40, offset: 1 },
   sobremesa: { target: [31, 1.8, 15], distance: 17, azimuth: -28, elevation: 32, offset: 1 },
+  tx: { target: [-10.4, 1.9, 0.2], distance: 17, azimuth: -18, elevation: 30, offset: 1 },
   solar: { target: [-20, 1.8, 0], distance: 23, azimuth: 30, elevation: 32, offset: 1 },
 };
 

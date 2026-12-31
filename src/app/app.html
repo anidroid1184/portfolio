@@ -77,13 +77,47 @@
     <h2>{{ t(ui.projects) }}</h2>
     <p class="lead">{{ t(ui.projectsText) }}</p>
     <div class="tabs" role="group" [attr.aria-label]="t(ui.projects)">
-      @for (tab of tabs; track tab.id) {
-        <button type="button" [attr.aria-pressed]="group() === tab.id" (click)="group.set(tab.id)">
-          {{ t(tab.label) }}
+      @for (item of groups; track item.id) {
+        <button
+          type="button"
+          [attr.aria-pressed]="group() === item.id"
+          (click)="group.set(item.id)"
+        >
+          {{ t(item.tab) }}
         </button>
       }
     </div>
+    <ul [class]="'grid ' + group()">
+      @for (card of cards(); track card.id; let i = $index) {
+        <li [style.--i]="i">
+          <div class="card project" appCardFx>
+            <app-signal-art [id]="card.id" />
+            <div class="text">
+              <span class="ink" aria-hidden="true"></span>
+              <h3>
+                <button type="button" class="open" (click)="openProject(card.id)">
+                  {{ t(card.name) }}
+                </button>
+              </h3>
+              <p>{{ t(card.tagline) }}</p>
+              @if (card.demo) {
+                <a
+                  class="demo"
+                  [href]="card.demo"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="t(ui.demo) + ': ' + t(card.name)"
+                  >{{ t(ui.demo) }}</a
+                >
+              }
+            </div>
+            <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
+          </div>
+        </li>
+      }
+    </ul>
     @if (group() === 'more') {
+      <h3 class="block">{{ t(ui.moreText) }}</h3>
       <ul class="grid small">
         @for (item of bom; track item.code; let i = $index) {
           <li class="card item" appCardFx data-solid [style.--i]="i">
@@ -109,22 +143,6 @@
                 >{{ t(ui.code) }}</a
               >
             </p>
-          </li>
-        }
-      </ul>
-    } @else {
-      <ul class="grid" [class]="'grid ' + group()">
-        @for (card of cards(); track card.id; let i = $index) {
-          <li [style.--i]="i">
-            <button type="button" class="card project" appCardFx (click)="openProject(card.id)">
-              <app-signal-art [id]="card.id" />
-              <span class="text">
-                <span class="ink" aria-hidden="true"></span>
-                <strong>{{ t(card.name) }}</strong>
-                <span>{{ t(card.tagline) }}</span>
-              </span>
-              <svg class="trace" aria-hidden="true"><rect pathLength="100" /></svg>
-            </button>
           </li>
         }
       </ul>
@@ -188,13 +206,26 @@
     </div>
     <h2 id="project-name">{{ t(p.name) }}</h2>
     <p>{{ t(p.summary) }}</p>
-    @if (p.status; as status) {
-      <p class="status">{{ t(status) }}</p>
+    <p class="links">
+      @if (p.demo) {
+        <a class="action" [href]="p.demo" target="_blank" rel="noopener">{{ t(ui.demo) }}</a>
+      }
+      @if (p.id === 'roaster') {
+        <a
+          class="action"
+          href="https://github.com/anidroid1184/diy-coffee-roasting-system/blob/main/assets/test_roaster.mp4"
+          target="_blank"
+          rel="noopener"
+          >{{ t(ui.watchVideo) }}</a
+        >
+      }
+      @if (p.code) {
+        <a class="action quiet" [href]="p.code" target="_blank" rel="noopener">{{ t(ui.code) }}</a>
+      }
+    </p>
+    @if (p.hint; as hint) {
+      <p>{{ t(hint) }}</p>
     }
-    @for (fact of p.facts; track $index) {
-      <p class="fact">{{ t(fact) }}</p>
-    }
-
     @switch (p.widget) {
       @case ('photo') {
         <figure>
@@ -284,24 +315,19 @@
       }
     }
 
+    <h3>{{ t(ui.does) }}</h3>
+    <ul class="does">
+      @for (item of p.does; track $index) {
+        <li>{{ t(item) }}</li>
+      }
+    </ul>
+    <h3>{{ t(ui.how) }}</h3>
+    <p>{{ t(p.how) }}</p>
     <p class="stack">{{ p.stack.join(' · ') }}</p>
-    <p class="links">
-      @if (p.demo) {
-        <a class="action" [href]="p.demo" target="_blank" rel="noopener">{{ t(ui.demo) }}</a>
-      }
-      @if (p.id === 'roaster') {
-        <a
-          class="action"
-          href="https://github.com/anidroid1184/diy-coffee-roasting-system/blob/main/assets/test_roaster.mp4"
-          target="_blank"
-          rel="noopener"
-          >{{ t(ui.watchVideo) }}</a
-        >
-      }
-      @if (p.code) {
-        <a class="action quiet" [href]="p.code" target="_blank" rel="noopener">{{ t(ui.code) }}</a>
-      }
-    </p>
+    @if (p.status; as status) {
+      <h3>{{ t(ui.status) }}</h3>
+      <p>{{ t(status) }}</p>
+    }
   </article>
 }
 

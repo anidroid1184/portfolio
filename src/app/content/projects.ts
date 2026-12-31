@@ -16,28 +16,213 @@ export interface Project {
   name: Text;
   /** Frase corta para la tarjeta. */
   tagline: Text;
+  /** Qué es, en una o dos frases. */
   summary: Text;
-  facts: Text[];
+  /** Qué hace: una función por línea. */
+  does: Text[];
+  /** Cómo está hecho. */
+  how: Text;
   stack: string[];
   code?: string;
   demo?: string;
   status?: Text;
   widget?: Widget;
+  /** Indicación sobre el control de la placa. */
+  hint?: Text;
 }
 
 export interface ProjectGroup {
-  id: Exclude<GroupId, 'more'>;
-  /** Nombre corto para el filtro. */
+  id: GroupId;
+  /** Nombre del filtro. */
   tab: Text;
-  title: Text;
   projects: Project[];
 }
 
 export const GROUPS: ProjectGroup[] = [
   {
+    id: 'new',
+    tab: { es: 'Nuevos', en: 'New' },
+    projects: [
+      {
+        id: 'electrolingo',
+        ref: 'BB1',
+        name: { es: 'Electrolingo', en: 'Electrolingo' },
+        tagline: { es: 'Electrónica desde cero, en 3D', en: 'Electronics from zero, in 3D' },
+        summary: {
+          es: 'App para aprender electrónica desde cero armando circuitos en una protoboard 3D.',
+          en: 'An app for learning electronics from zero by building circuits on a 3D breadboard.',
+        },
+        does: [
+          {
+            es: 'Seis clases, de la ley de Ohm a un oscilador con el 555 que hace parpadear un LED',
+            en: 'Six classes, from Ohm’s law to a 555 oscillator that blinks an LED',
+          },
+          {
+            es: 'Taller libre para armar y probar tus propios circuitos',
+            en: 'A free workshop to build and test your own circuits',
+          },
+          {
+            es: 'Se instala en el celular y funciona sin internet',
+            en: 'Installs on a phone and works offline',
+          },
+        ],
+        how: {
+          es: 'Un simulador propio calcula tensiones y corrientes en el tiempo, y three.js dibuja las piezas. Es una PWA sin compilación.',
+          en: 'A custom simulator computes voltages and currents over time, and three.js draws the parts. It is a PWA with no build step.',
+        },
+        stack: ['JavaScript', 'three.js', 'PWA'],
+        code: GH + 'electrolingo',
+        demo: PAGES + 'electrolingo/',
+        status: {
+          es: 'En línea, con las seis primeras clases',
+          en: 'Online, with the first six classes',
+        },
+      },
+      {
+        id: 'plc',
+        ref: 'K1',
+        name: { es: 'OpenPLC Lab', en: 'OpenPLC Lab' },
+        tagline: { es: 'Aprende PLC en el navegador', en: 'Learn PLC in the browser' },
+        summary: {
+          es: 'Ruta para aprender a programar PLC desde cero, con un robot guía y un simulador que corre en el navegador.',
+          en: 'A path for learning PLC programming from zero, with a robot guide and a simulator that runs in the browser.',
+        },
+        does: [
+          {
+            es: '8 niveles con 30 lecciones, 7 prácticas y 8 repasos',
+            en: '8 levels with 30 lessons, 7 exercises and 8 reviews',
+          },
+          {
+            es: 'Editor ladder con temporizadores, contadores y cinco máquinas para controlar',
+            en: 'Ladder editor with timers, counters and five machines to control',
+          },
+          {
+            es: 'Perfiles locales que guardan el avance de cada persona',
+            en: 'Local profiles that keep each person’s progress',
+          },
+        ],
+        how: {
+          es: 'El motor repite el ciclo de scan de un PLC: lee entradas, resuelve el diagrama y escribe salidas. JavaScript puro, sin servidor.',
+          en: 'The engine repeats a PLC scan cycle: read inputs, solve the diagram, write outputs. Plain JavaScript, no server.',
+        },
+        stack: ['JavaScript', 'Ladder', 'SVG'],
+        code: GH + 'openplc-lab',
+        demo: PAGES + 'openplc-lab/',
+        status: {
+          es: 'En línea; el contenido aún necesita la revisión de un experto en PLC',
+          en: 'Online; the content still needs review by a PLC expert',
+        },
+      },
+      {
+        id: 'embedded',
+        ref: 'D1–D8',
+        name: { es: 'Embedded Labs', en: 'Embedded Labs' },
+        tagline: { es: 'Mira moverse cada bit', en: 'Watch every bit move' },
+        summary: {
+          es: 'Laboratorio visual y abierto para entender la programación de bajo nivel bit por bit.',
+          en: 'An open visual lab for understanding low-level programming, bit by bit.',
+        },
+        does: [
+          {
+            es: 'Anima paso a paso AND, OR, XOR, NOT, máscaras y desplazamientos',
+            en: 'Animates AND, OR, XOR, NOT, masks and shifts step by step',
+          },
+          {
+            es: 'Lecciones explicadas paso a paso, en español e inglés',
+            en: 'Lessons explained step by step, in Spanish and English',
+          },
+        ],
+        how: {
+          es: 'React y TypeScript en la interfaz; FastAPI y Postgres para lecciones y progreso, todo en Docker. La demo publicada funciona sin servidor.',
+          en: 'React and TypeScript on the front; FastAPI and Postgres for lessons and progress, all in Docker. The published demo runs without a server.',
+        },
+        stack: ['React', 'TypeScript', 'FastAPI', 'Postgres', 'Docker'],
+        code: GH + 'embedded_labs',
+        demo: PAGES + 'embedded_labs/',
+        status: {
+          es: 'En desarrollo: la primera lección está completa',
+          en: 'In progress: the first lesson is complete',
+        },
+        widget: 'bits',
+        hint: {
+          es: 'Los ocho LED de la placa son este byte. Cámbialo:',
+          en: 'The eight LEDs on the board are this byte. Change it:',
+        },
+      },
+      {
+        id: 'sobremesa',
+        ref: 'J2',
+        name: { es: 'Sobremesa', en: 'Sobremesa' },
+        tagline: { es: 'Menús 3D y caja para cafés', en: '3D menus and checkout for cafés' },
+        summary: {
+          es: 'Menús interactivos en 3D para cafés, con un panel para administrar varias tiendas.',
+          en: 'Interactive 3D menus for cafés, with a panel to manage several shops.',
+        },
+        does: [
+          {
+            es: 'Carta en cuadrícula con buscador; cada bebida y cada plato se arma en 3D al abrirlo',
+            en: 'Searchable grid menu; each drink and dish assembles in 3D when opened',
+          },
+          {
+            es: 'Más de 80 recetas listas y un código QR para las mesas',
+            en: 'More than 80 ready-made recipes and a QR code for the tables',
+          },
+          {
+            es: 'Caja por café: mesas, cobro con propina, recibo, ventas e inventario',
+            en: 'Checkout per café: tables, payment with tip, receipt, sales and inventory',
+          },
+        ],
+        how: {
+          es: 'Todos los modelos 3D se generan con código en three.js. Los datos se guardan en el navegador, sin servidor.',
+          en: 'Every 3D model is generated with code in three.js. Data is kept in the browser, with no server.',
+        },
+        stack: ['JavaScript', 'three.js', 'WebGL'],
+        code: GH + 'sobremesa',
+        demo: PAGES + 'sobremesa/',
+        status: {
+          es: 'En línea con tres cafés de ejemplo; el servidor es la siguiente etapa',
+          en: 'Online with three sample cafés; the server is the next stage',
+        },
+      },
+      {
+        id: 'tx',
+        ref: 'U6',
+        name: { es: 'tx, editor de terminal', en: 'tx, terminal editor' },
+        tagline: { es: 'Un editor de código en la terminal', en: 'A code editor in the terminal' },
+        summary: {
+          es: 'Editor de código que vive dentro de la terminal, en un solo archivo de unos 5 MB.',
+          en: 'A code editor that lives inside the terminal, in a single file of about 5 MB.',
+        },
+        does: [
+          {
+            es: 'Explorador de archivos con iconos, colores por lenguaje y búsqueda en todo el proyecto',
+            en: 'File explorer with icons, per-language colours and project-wide search',
+          },
+          {
+            es: 'Terminal integrada y ejecución del archivo abierto con F5',
+            en: 'Built-in terminal, and F5 runs the open file',
+          },
+          {
+            es: 'Lee temas y snippets de VS Code, y acepta comandos propios',
+            en: 'Reads VS Code themes and snippets, and accepts custom commands',
+          },
+        ],
+        how: {
+          es: 'Escrito en Rust con crossterm. Las extensiones propias se programan en Rhai y el mismo código compila a WebAssembly.',
+          en: 'Written in Rust with crossterm. Custom extensions are scripted in Rhai, and the same code compiles to WebAssembly.',
+        },
+        stack: ['Rust', 'crossterm', 'Rhai', 'WebAssembly'],
+        code: GH + 'terminal-editor',
+        status: {
+          es: 'Primera versión: faltan servidores de lenguaje y pantalla dividida',
+          en: 'First version: language servers and split view are pending',
+        },
+      },
+    ],
+  },
+  {
     id: 'hardware',
     tab: { es: 'Electrónica', en: 'Electronics' },
-    title: { es: 'Electrónica y firmware', en: 'Electronics and firmware' },
     projects: [
       {
         id: 'roaster',
@@ -45,19 +230,23 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'Monitor de tostación de café', en: 'Coffee roasting monitor' },
         tagline: { es: 'Curva de tueste en tiempo real', en: 'Real-time roast curve' },
         summary: {
-          es: 'Mide el tambor y la tolva de una tostadora en la trilladora de Cartago y dibuja la curva en tiempo real. Reemplaza módulos comerciales costosos.',
-          en: 'Measures the drum and hopper of a coffee roaster at a mill in Cartago and plots the curve in real time. It replaces costly commercial modules.',
+          es: 'Mide el tambor y la tolva de una tostadora en la trilladora de Cartago. Reemplaza módulos comerciales costosos.',
+          en: 'Measures the drum and hopper of a coffee roaster at a mill in Cartago. It replaces costly commercial modules.',
         },
-        facts: [
+        does: [
           {
-            es: 'Dos termocuplas con MAX6675 y pantalla TFT ST7735 por SPI',
-            en: 'Two thermocouples with MAX6675 and an ST7735 TFT over SPI',
+            es: 'Dibuja la curva de tueste en tiempo real en su propia pantalla',
+            en: 'Plots the roast curve in real time on its own screen',
           },
           {
             es: 'Calcula la tasa de subida (RoR) y envía los datos por serial a Artisan',
             en: 'Computes rate of rise (RoR) and streams data over serial to Artisan',
           },
         ],
+        how: {
+          es: 'Dos termocuplas con MAX6675 y una pantalla TFT ST7735, conectadas por SPI a un Arduino Uno.',
+          en: 'Two thermocouples with MAX6675 and an ST7735 TFT, connected over SPI to an Arduino Uno.',
+        },
         stack: ['Arduino Uno', 'C++', 'MAX6675', 'ST7735', 'SPI'],
         code: GH + 'diy-coffee-roasting-system',
         widget: 'photo',
@@ -68,18 +257,26 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'Control de temperatura PID', en: 'PID temperature control' },
         tagline: { es: 'Un horno que llega y se queda', en: 'An oven that gets there and holds' },
         summary: {
-          es: 'Controlador para hornos, soldadoras o reflow: lee un termopar y dosifica la red eléctrica con un triac sincronizado al cruce por cero.',
-          en: 'Controller for ovens, soldering or reflow: it reads a thermocouple and meters mains power with a triac synchronised to the zero crossing.',
+          es: 'Controlador de temperatura para hornos, soldadoras o reflow.',
+          en: 'Temperature controller for ovens, soldering or reflow.',
         },
-        facts: [
+        does: [
           {
-            es: 'Prueba el lazo: cambia la temperatura y mira la placa',
-            en: 'Try the loop: change the temperature and watch the board',
+            es: 'Lee un termopar y mantiene la temperatura con un lazo PID',
+            en: 'Reads a thermocouple and holds the temperature with a PID loop',
           },
         ],
+        how: {
+          es: 'Un ESP32 con MicroPython dosifica la red eléctrica con un triac sincronizado al cruce por cero.',
+          en: 'An ESP32 running MicroPython meters mains power with a triac synchronised to the zero crossing.',
+        },
         stack: ['ESP32', 'MicroPython', 'uasyncio', 'MOC3041', 'BTA16'],
         code: GH + 'control-temperatura-PID',
         widget: 'pid',
+        hint: {
+          es: 'Prueba el lazo: cambia la temperatura y mira la placa.',
+          en: 'Try the loop: change the temperature and watch the board.',
+        },
       },
       {
         id: 'robot',
@@ -90,18 +287,27 @@ export const GROUPS: ProjectGroup[] = [
           en: 'Sees with ultrasound and steers clear',
         },
         summary: {
-          es: 'Carro con dos modos: control manual por Bluetooth y navegación autónoma que detecta y esquiva obstáculos con ultrasonido.',
-          en: 'A car with two modes: manual control over Bluetooth, and autonomous driving that detects and avoids obstacles with ultrasound.',
+          es: 'Carro que se maneja desde el celular o anda solo.',
+          en: 'A car you drive from a phone, or that drives itself.',
         },
-        facts: [
+        does: [
+          { es: 'Control manual por Bluetooth', en: 'Manual control over Bluetooth' },
           {
-            es: 'El de la placa sigue la misma máquina de estados',
-            en: 'The one on the board runs the same state machine',
+            es: 'Navegación autónoma que detecta y esquiva obstáculos',
+            en: 'Autonomous driving that detects and avoids obstacles',
           },
         ],
+        how: {
+          es: 'Una máquina de estados en un Arduino Mega decide con el sensor de ultrasonido HC-SR04 y mueve los motores con un L298N.',
+          en: 'A state machine on an Arduino Mega decides from the HC-SR04 ultrasound sensor and drives the motors through an L298N.',
+        },
         stack: ['Arduino Mega', 'C++', 'HC-SR04', 'HC-05', 'L298N'],
         code: GH + 'Robot-arduino',
         widget: 'robot',
+        hint: {
+          es: 'El carro de la placa sigue la misma máquina de estados:',
+          en: 'The car on the board runs the same state machine:',
+        },
       },
       {
         id: 'uart',
@@ -109,21 +315,25 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'Consola UART en Rust', en: 'UART console in Rust' },
         tagline: { es: 'Firmware sin sistema operativo', en: 'Firmware with no operating system' },
         summary: {
-          es: 'Firmware bare-metal para ESP32, escrito en Rust sin sistema operativo ni librería estándar. Recibe cada byte por interrupción y responde por el puerto serial.',
-          en: 'Bare-metal ESP32 firmware in Rust, with no operating system and no standard library. It takes each byte through an interrupt and answers over serial.',
+          es: 'Firmware bare-metal para ESP32, sin sistema operativo ni librería estándar.',
+          en: 'Bare-metal ESP32 firmware, with no operating system and no standard library.',
         },
-        facts: [
+        does: [
           {
-            es: 'UART0 a 115200 baudios, simulable en Wokwi',
-            en: 'UART0 at 115200 baud, can be simulated in Wokwi',
+            es: 'Recibe cada byte por interrupción y responde por el puerto serial',
+            en: 'Takes each byte through an interrupt and answers over serial',
           },
         ],
+        how: {
+          es: 'Rust no_std con esp-hal, UART0 a 115200 baudios. Se puede simular en Wokwi.',
+          en: 'no_std Rust with esp-hal, UART0 at 115200 baud. It can be simulated in Wokwi.',
+        },
         stack: ['Rust', 'no_std', 'esp-hal', 'ESP32', 'Wokwi'],
+        code: GH + 'uart-command-rust',
         status: {
           es: 'En desarrollo: falta el intérprete de comandos',
           en: 'In progress: the command parser is pending',
         },
-        code: GH + 'uart-command-rust',
         widget: 'serial',
       },
       {
@@ -132,18 +342,23 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'Módulo interactivo de audio', en: 'Interactive audio module' },
         tagline: { es: 'Cinco botones, cinco pistas', en: 'Five buttons, five tracks' },
         summary: {
-          es: 'Reproductor físico de cinco botones con DFPlayer Mini. El firmware filtra los rebotes y distingue uno o dos toques sin bloquear el programa.',
-          en: 'A five-button physical player built on the DFPlayer Mini. The firmware debounces and tells one tap from two without blocking the program.',
+          es: 'Reproductor físico de audio con cinco botones.',
+          en: 'A physical audio player with five buttons.',
         },
-        facts: [
+        does: [
           {
-            es: 'Un toque reproduce, dos toques pausan o reanudan. Pruébalo con sonido:',
-            en: 'One tap plays, two taps pause or resume. Try it with sound on:',
+            es: 'Un toque reproduce la pista; dos toques la pausan o la reanudan',
+            en: 'One tap plays the track; two taps pause or resume it',
           },
         ],
+        how: {
+          es: 'Un Arduino controla el DFPlayer Mini. El firmware filtra los rebotes y distingue los toques con millis(), sin bloquear el programa.',
+          en: 'An Arduino drives the DFPlayer Mini. The firmware debounces and tells taps apart with millis(), without blocking the program.',
+        },
         stack: ['Arduino', 'C++', 'DFPlayer Mini', 'millis()'],
         code: GH + 'modulo-interactivo-audio-dplayer',
         widget: 'audio',
+        hint: { es: 'Pruébalo con sonido:', en: 'Try it with sound on:' },
       },
       {
         id: 'atmos',
@@ -151,128 +366,59 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'Atmosnode', en: 'Atmosnode' },
         tagline: { es: 'Sensores que publican a la nube', en: 'Sensors that publish to the cloud' },
         summary: {
-          es: 'Red de motas con sensores ambientales y urbanos para la Universidad del Valle, sede Cartago. Cada nodo mide en Rust y publica por MQTT a la nube.',
-          en: 'A network of environmental and urban sensor nodes for Universidad del Valle, Cartago campus. Each node measures in Rust and publishes to the cloud over MQTT.',
+          es: 'Red de motas con sensores ambientales y urbanos para la Universidad del Valle, sede Cartago.',
+          en: 'A network of environmental and urban sensor nodes for Universidad del Valle, Cartago campus.',
         },
-        facts: [
+        does: [
           {
-            es: 'Raspberry Pi, Mosquitto, FastAPI, InfluxDB y Grafana',
-            en: 'Raspberry Pi, Mosquitto, FastAPI, InfluxDB and Grafana',
+            es: 'Cada nodo mide y publica por MQTT a la nube',
+            en: 'Each node measures and publishes to the cloud over MQTT',
+          },
+          {
+            es: 'Los datos se guardan y se ven en tableros',
+            en: 'Data is stored and shown on dashboards',
           },
         ],
+        how: {
+          es: 'Nodos en Rust sobre Raspberry Pi; Mosquitto, FastAPI, InfluxDB y Grafana en la nube.',
+          en: 'Rust nodes on Raspberry Pi; Mosquitto, FastAPI, InfluxDB and Grafana in the cloud.',
+        },
         stack: ['Rust', 'Raspberry Pi 4', 'MQTT', 'FastAPI', 'InfluxDB'],
+        code: GH + 'TG',
         status: {
           es: 'En desarrollo: arquitectura y estructura inicial',
           en: 'In progress: architecture and initial structure',
         },
-        code: GH + 'TG',
       },
     ],
-  },
+  }, // Esta categoría muestra también la lista BOM.
   {
-    id: 'learning',
-    tab: { es: 'Aprender', en: 'Learning' },
-    title: { es: 'Para aprender electrónica', en: 'For learning electronics' },
+    id: 'more',
+    tab: { es: 'Más', en: 'More' },
     projects: [
-      {
-        id: 'electrolingo',
-        ref: 'BB1',
-        name: { es: 'Electrolingo', en: 'Electrolingo' },
-        tagline: { es: 'Electrónica desde cero, en 3D', en: 'Electronics from zero, in 3D' },
-        summary: {
-          es: 'Curso de electrónica desde cero en 3D: armas circuitos en una protoboard y ves la corriente. Va de la ley de Ohm a un oscilador con el 555.',
-          en: 'An electronics course from zero, in 3D: you build circuits on a breadboard and see the current. It goes from Ohm’s law to a 555 oscillator.',
-        },
-        facts: [
-          {
-            es: 'Seis clases, simulación en el tiempo, se instala en el celular y funciona sin internet',
-            en: 'Six classes, time-domain simulation, installs on a phone and works offline',
-          },
-        ],
-        stack: ['JavaScript', 'three.js', 'PWA'],
-        code: GH + 'electrolingo',
-        demo: PAGES + 'electrolingo/',
-      },
-      {
-        id: 'plc',
-        ref: 'K1',
-        name: { es: 'OpenPLC Lab', en: 'OpenPLC Lab' },
-        tagline: { es: 'Aprende PLC en el navegador', en: 'Learn PLC in the browser' },
-        summary: {
-          es: 'Ruta para aprender a programar PLC desde cero, con un simulador de diagramas ladder que corre en el navegador.',
-          en: 'A path for learning PLC programming from zero, with a ladder diagram simulator that runs in the browser.',
-        },
-        facts: [
-          {
-            es: '8 niveles, 30 lecciones y 7 prácticas en el simulador',
-            en: '8 levels, 30 lessons and 7 simulator exercises',
-          },
-        ],
-        stack: ['JavaScript', 'Ladder', 'SVG'],
-        code: GH + 'openplc-lab',
-        demo: PAGES + 'openplc-lab/',
-      },
-      {
-        id: 'embedded',
-        ref: 'D1–D8',
-        name: { es: 'Embedded Labs', en: 'Embedded Labs' },
-        tagline: { es: 'Mira moverse cada bit', en: 'Watch every bit move' },
-        summary: {
-          es: 'Laboratorio visual y abierto para entender la programación de bajo nivel: bits, máscaras y desplazamientos animados paso a paso.',
-          en: 'An open visual lab for understanding low-level programming: bits, masks and shifts, animated step by step.',
-        },
-        facts: [
-          {
-            es: 'Los ocho LED de la placa son este byte. Cámbialo:',
-            en: 'The eight LEDs on the board are this byte. Change it:',
-          },
-        ],
-        stack: ['React', 'TypeScript', 'FastAPI', 'Postgres', 'Docker'],
-        code: GH + 'embedded_labs',
-        demo: PAGES + 'embedded_labs/',
-        widget: 'bits',
-      },
-    ],
-  },
-  {
-    id: 'products',
-    tab: { es: 'Productos', en: 'Products' },
-    title: { es: 'Productos', en: 'Products' },
-    projects: [
-      {
-        id: 'sobremesa',
-        ref: 'J2',
-        name: { es: 'Sobremesa', en: 'Sobremesa' },
-        tagline: { es: 'Menús 3D para cafés', en: '3D menus for cafés' },
-        summary: {
-          es: 'Menús interactivos en 3D para cafés. Cada bebida se sirve capa por capa y cada plato se arma solo; un panel administra varias tiendas.',
-          en: 'Interactive 3D menus for cafés. Each drink pours layer by layer and each dish assembles itself; one panel manages several shops.',
-        },
-        facts: [
-          {
-            es: 'Más de 80 recetas listas y enlace con código QR para las mesas',
-            en: 'More than 80 ready-made recipes and a QR code link for the tables',
-          },
-        ],
-        stack: ['JavaScript', 'three.js', 'WebGL'],
-        code: GH + 'sobremesa',
-        demo: PAGES + 'sobremesa/',
-      },
       {
         id: 'solar',
         ref: 'PV1',
         name: { es: 'Mi Techo Rentable', en: 'Mi Techo Rentable' },
         tagline: { es: 'Operación de techos solares', en: 'Running solar rooftops' },
         summary: {
-          es: 'Una sola consola para operar más de 200 proyectos solares con inversores de varias marcas. MVP del equipo RootWave en la Tinku Hackathon 2026.',
-          en: 'A single console to run more than 200 solar projects with inverters from several brands. MVP by team RootWave at Tinku Hackathon 2026.',
+          es: 'Una sola consola para operar más de 200 proyectos solares. MVP del equipo RootWave en la Tinku Hackathon 2026.',
+          en: 'A single console to run more than 200 solar projects. MVP by team RootWave at Tinku Hackathon 2026.',
         },
-        facts: [
+        does: [
+          {
+            es: 'Reúne inversores de varias marcas',
+            en: 'Brings together inverters from several brands',
+          },
           {
             es: 'Vistas para cliente, operaciones, empresa y técnico de campo',
             en: 'Views for customers, operations, companies and field technicians',
           },
         ],
+        how: {
+          es: 'Backend en FastAPI con Supabase e interfaz en React y TypeScript.',
+          en: 'FastAPI backend with Supabase, and a React and TypeScript interface.',
+        },
         stack: ['FastAPI', 'Supabase', 'React', 'TypeScript', 'Docker'],
         code: GH + 'Hackaton',
         demo: PAGES + 'Hackaton/',

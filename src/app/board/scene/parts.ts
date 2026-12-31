@@ -744,6 +744,107 @@ const sobremesa: Builder = (m) => {
   };
 };
 
+/** Terminal de escritorio diminuta: teclado, pantalla y el editor escribiendo. */
+const tx: Builder = (m) => {
+  const b = new Batch();
+  b.box('plastic', 6, 0.35, 7.4, [0, 0.55, 0], 0.12);
+  for (const x of [-2.6, 2.6])
+    for (const z of [-3.2, 3.2]) b.cylinder('gold', 0.28, 0.6, [x, 0, z]);
+  for (let row = 0; row < 4; row++)
+    for (let k = 0; k < 9; k++) {
+      const accent = row === 0 && k === 0;
+      b.box(
+        accent ? 'orange' : 'cream',
+        0.48,
+        0.24,
+        0.48,
+        [(k - 4) * 0.58, 0.9, 0.9 + row * 0.62],
+        0.07,
+      );
+    }
+  const screen = new THREE.Group();
+  const s = new Batch();
+  s.box('cream', 6, 4.6, 0.9, [0, 0, -0.35], 0.25);
+  s.box('darkPlastic', 5.5, 4.1, 0.2, [0, 0.25, 0.08], 0.12);
+  screen.add(s.build(m));
+  const display = new Display(5.1, 3.7, 512, 372, drawEditor, 8);
+  display.mesh.position.set(0, 2.3, 0.3);
+  screen.add(display.mesh);
+  screen.position.set(0, 0.9, -1.5);
+  screen.rotation.x = -0.2;
+  const group = b.build(m);
+  group.add(screen);
+  printed(group, 'U6', -2, 4.4);
+  return { group, update: ({ t, power }) => display.update(t, power) };
+};
+
+const EDITOR_LINES: readonly (readonly [string, string])[][] = [
+  [
+    ['fn ', '#ff8f6b'],
+    ['main', '#ffc83d'],
+    ['() {', '#e9f3f2'],
+  ],
+  [
+    ['  let ', '#ff8f6b'],
+    ['led = ', '#e9f3f2'],
+    ['pin(2)', '#8adbe6'],
+  ],
+  [
+    ['  loop ', '#ff8f6b'],
+    ['{', '#e9f3f2'],
+  ],
+  [
+    ['    led.', '#e9f3f2'],
+    ['toggle', '#ffc83d'],
+    ['();', '#e9f3f2'],
+  ],
+  [
+    ['    wait', '#ffc83d'],
+    ['(', '#e9f3f2'],
+    ['500', '#8adbe6'],
+    [');', '#e9f3f2'],
+  ],
+  [['  }', '#e9f3f2']],
+];
+
+function drawEditor(ctx: CanvasRenderingContext2D, w: number, h: number, t: number): void {
+  ctx.fillStyle = '#04252c';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#0d4751';
+  ctx.fillRect(0, 0, 96, h);
+  ctx.fillStyle = '#ffc83d';
+  ctx.fillRect(0, h - 40, w, 40);
+  for (let i = 0; i < 6; i++) {
+    ctx.fillStyle = i === 2 ? '#ffc83d' : '#8adbe6';
+    ctx.fillRect(14, 24 + i * 34, 14, 14);
+    ctx.fillStyle = '#e9f3f2';
+    ctx.fillRect(36, 28 + i * 34, 30 + ((i * 17) % 20), 6);
+  }
+  ctx.font = `700 30px ${MONO}`;
+  ctx.fillStyle = '#04252c';
+  ctx.fillText('main.rs', 14, h - 10);
+  // Se escribe letra por letra y vuelve a empezar tras una pausa.
+  let left = Math.floor(t * 9) % 110;
+  let x = 112;
+  let y = 46;
+  for (const [row, line] of EDITOR_LINES.entries()) {
+    x = 112;
+    y = 46 + row * 48;
+    for (const [text, color] of line) {
+      const part = text.slice(0, left);
+      left -= part.length;
+      ctx.fillStyle = color;
+      ctx.fillText(part, x, y);
+      x += ctx.measureText(part).width;
+    }
+    if (left <= 0) break;
+  }
+  if (t % 1 < 0.6) {
+    ctx.fillStyle = '#ffc83d';
+    ctx.fillRect(x + 3, y - 26, 14, 32);
+  }
+}
+
 const solar: Builder = (m) => {
   const b = new Batch();
   const panel = new Batch();
@@ -842,6 +943,7 @@ const PLACEMENT: readonly { id: PartId; at: [number, number]; build: Builder }[]
   { id: 'plc', at: [6, 15.5], build: plc },
   { id: 'embedded', at: [19.5, 16.8], build: embedded },
   { id: 'sobremesa', at: [31.5, 15.8], build: sobremesa },
+  { id: 'tx', at: [-10.4, 0], build: tx },
   { id: 'solar', at: [-22, 0], build: solar },
   { id: 'bom', at: [15, 0], build: memories },
 ];

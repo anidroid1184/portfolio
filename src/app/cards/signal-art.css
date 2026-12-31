@@ -114,6 +114,33 @@ path.grid {
   animation-duration: 1.4s;
 }
 
+.code {
+  stroke: var(--tile);
+  stroke-width: 6;
+}
+
+.type {
+  stroke-dasharray: 100;
+  animation: type 5s linear infinite;
+}
+
+.t2 {
+  animation-delay: 0.35s;
+}
+
+.t3 {
+  animation-delay: 0.7s;
+}
+
+.t4 {
+  animation-delay: 1.05s;
+}
+
+.cursor {
+  fill: var(--paper);
+  animation: cursor 1s steps(1) infinite;
+}
+
 .rays {
   transform-origin: 42px 34px;
   animation: turn 9s linear infinite;
@@ -153,6 +180,20 @@ path.grid {
   60%,
   100% {
     stroke-dashoffset: 0;
+  }
+}
+@keyframes type {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  14%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
   }
 }
 @keyframes ride {

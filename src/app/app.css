@@ -269,7 +269,7 @@ h1 strong {
   }
 }
 
-.card:focus-visible .ink {
+.card:has(.open:focus-visible) .ink {
   clip-path: circle(150% at var(--x) var(--y));
 }
 
@@ -398,32 +398,48 @@ h1 strong {
   animation-delay: calc(var(--i) * 45ms);
 }
 
+.new {
+  --tile: var(--yellow);
+}
+
 .hardware {
   --tile: var(--vermilion);
 }
 
-.learning {
-  --tile: var(--yellow);
-}
-
-.products {
+.more {
   --tile: var(--sky);
 }
 
-.grid.products {
-  grid-template-columns: repeat(2, 1fr);
+/* Los nuevos van en dos filas: dos tarjetas anchas y tres debajo. */
+.grid.new {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.grid.new > li {
+  grid-column: span 2;
+}
+
+.grid.new > li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.grid.more {
+  grid-template-columns: 1fr;
+  margin-bottom: 1.6rem;
+}
+
+.more .project {
+  flex-direction: row;
+}
+
+.more app-signal-art {
+  flex: 0 0 36%;
 }
 
 .project {
   display: flex;
   flex-direction: column;
-  width: 100%;
   height: 100%;
-  padding: 0;
-  border: 0;
-  font-size: 1rem;
-  text-align: left;
-  cursor: pointer;
 }
 
 .project app-signal-art {
@@ -431,9 +447,8 @@ h1 strong {
   background: var(--tile);
 }
 
-.grid.learning app-signal-art,
-.grid.products app-signal-art {
-  height: clamp(8rem, 27svh, 16rem);
+.grid.new app-signal-art {
+  height: clamp(4.6rem, 11svh, 10rem);
 }
 
 /* El dibujo se corre un poco con el puntero, como una capa aparte. */
@@ -443,8 +458,6 @@ h1 strong {
 }
 
 .text {
-  position: relative;
-  z-index: 0;
   display: grid;
   flex: 1;
   align-content: start;
@@ -452,21 +465,62 @@ h1 strong {
   padding: 0.95rem 1.15rem 1.15rem;
 }
 
-.text strong {
-  font-family: var(--display);
+.text h3 {
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.15;
 }
 
-.text span:not(.ink) {
+.text p {
   color: var(--soft);
   line-height: 1.35;
 }
 
-.project:hover .text span:not(.ink),
-.project:active .text span:not(.ink) {
+.project:hover .text p,
+.project:active .text p {
   color: var(--ink);
+}
+
+/* El nombre es el botón, y su área cubre toda la tarjeta. */
+.open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+}
+
+.demo {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0 1.1rem;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.demo:hover {
+  background: var(--petrol);
 }
 
 /* Pulso que recorre el borde de la tarjeta. */
@@ -496,13 +550,13 @@ h1 strong {
 
 .project:hover .trace,
 .project:active .trace,
-.project:focus-visible .trace {
+.project:has(.open:focus-visible) .trace {
   opacity: 1;
 }
 
 .project:hover .trace rect,
 .project:active .trace rect,
-.project:focus-visible .trace rect {
+.project:has(.open:focus-visible) .trace rect {
   animation-play-state: running;
 }
 
@@ -643,13 +697,40 @@ h1 strong {
   margin-top: 0.7rem;
 }
 
-.sheet .fact,
-.sheet .stack {
-  color: var(--soft);
+.sheet h3 {
+  margin-top: 1.2rem;
+  font-size: 1.12rem;
+  font-weight: 700;
 }
 
-.sheet .status {
-  font-weight: 650;
+.sheet h3 + p {
+  margin-top: 0.25rem;
+}
+
+.does {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.does li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+/* Cada función es un pin de la pieza. */
+.does li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--tile);
+  content: '';
+}
+
+.sheet .stack {
+  color: var(--soft);
 }
 
 .sheet .links {
@@ -944,15 +1025,29 @@ main.away {
   }
 
   .grid,
-  .grid.products {
+  .grid.new {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.65rem;
   }
 
-  .project app-signal-art,
-  .grid.learning app-signal-art,
-  .grid.products app-signal-art {
+  .grid.new > li:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .project app-signal-art {
     height: 5.4rem;
+  }
+
+  /* En el celular, el dibujo va al lado del texto para que quepan más proyectos. */
+  .new .project {
+    flex-direction: row;
+  }
+
+  .new app-signal-art,
+  .more app-signal-art {
+    flex: 0 0 36%;
+    height: auto;
+    padding: 0.6rem;
   }
 
   .text {
@@ -960,7 +1055,7 @@ main.away {
     font-size: 0.93rem;
   }
 
-  .text strong {
+  .text h3 {
     font-size: 1.08rem;
   }
 
@@ -1003,15 +1098,6 @@ main.away {
 @media (max-width: 600px) {
   .grid.small {
     grid-template-columns: 1fr;
-  }
-
-  /* Con tres tarjetas, la primera ocupa el ancho completo. */
-  .grid.learning > li:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .grid.learning > li:first-child app-signal-art {
-    height: 8rem;
   }
 }
 

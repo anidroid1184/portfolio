@@ -112,6 +112,19 @@ import type { ProjectId } from '../board/stops';
           <path class="steam s2" d="M115 42Q105 32 115 24T115 6" />
           <path class="steam s3" d="M136 42Q126 32 136 24T136 6" />
         }
+        @case ('tx') {
+          <path
+            class="solid"
+            d="M34 8H206Q214 8 214 16V104Q214 112 206 112H34Q26 112 26 104V16Q26 8 34 8Z"
+          />
+          <path class="cut" d="M70 14V106" />
+          <path class="code" d="M40 28H56M40 46H52M40 64H58M40 82H50" />
+          <path class="code type t1" pathLength="100" d="M86 30H138" />
+          <path class="code type t2" pathLength="100" d="M98 50H184" />
+          <path class="code type t3" pathLength="100" d="M98 70H156" />
+          <path class="code type t4" pathLength="100" d="M86 90H112" />
+          <rect class="cursor" x="122" y="80" width="11" height="20" />
+        }
         @case ('solar') {
           <circle class="lamp" cx="42" cy="34" r="14" />
           <path

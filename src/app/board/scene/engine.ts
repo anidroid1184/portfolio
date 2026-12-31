@@ -37,7 +37,7 @@ export class BoardEngine {
   private readonly raycaster = new THREE.Raycaster();
 
   private progress = 0;
-  private group: GroupId = 'hardware';
+  private group: GroupId = 'new';
   private focus: ProjectId | null = null;
   /** Vista que se dibuja: persigue a la deseada con suavidad. */
   private pose?: Pose;

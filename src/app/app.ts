@@ -57,13 +57,8 @@ export class App {
     { id: 'about', label: UI.aboutShort },
     { id: 'contact', label: UI.contact },
   ];
-  protected readonly tabs: { id: GroupId; label: Text }[] = [
-    ...GROUPS.map(({ id, tab }) => ({ id, label: tab })),
-    { id: 'more', label: UI.more },
-  ];
-
   protected readonly section = signal<SectionId>('top');
-  protected readonly group = signal<GroupId>('hardware');
+  protected readonly group = signal<GroupId>('new');
   protected readonly projectId = signal<ProjectId | null>(null);
   protected readonly project = computed(() => PROJECTS.find((p) => p.id === this.projectId()));
   protected readonly projectGroup = computed(() =>

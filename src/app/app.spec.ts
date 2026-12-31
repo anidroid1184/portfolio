@@ -46,8 +46,11 @@ describe('App', () => {
         expect(cards[i].textContent).toContain(project.name.es);
         expect(cards[i].querySelectorAll('app-signal-art svg > *').length).toBeGreaterThan(1);
       }
+      const demos = [...page.querySelectorAll('.card.project .demo')].map((a) =>
+        a.getAttribute('href'),
+      );
+      expect(demos).toEqual(group.projects.flatMap((p) => p.demo ?? []));
     }
-    await click(tab('Más'));
     const links = [...page.querySelectorAll('a')].map((a) => a.href);
     for (const item of BOM) expect(links).toContain(item.code);
   });
@@ -55,9 +58,9 @@ describe('App', () => {
   it('abre el detalle, pasa al siguiente y lo cierra', async () => {
     const { fixture, page, click } = await render();
     expect(page.querySelector('.sheet')).toBeNull();
-    await click(page.querySelector('.card.project'));
+    await click(page.querySelector('.card.project .open'));
     expect(page.querySelector('.sheet h2')?.textContent).toBe(GROUPS[0].projects[0].name.es);
-    expect(location.hash).toBe('#roaster');
+    expect(location.hash).toBe('#electrolingo');
     await click(page.querySelector('.sheet [aria-label="Siguiente"]'));
     expect(page.querySelector('.sheet h2')?.textContent).toBe(GROUPS[0].projects[1].name.es);
     const closed = new Promise((resolve) => addEventListener('popstate', resolve, { once: true }));

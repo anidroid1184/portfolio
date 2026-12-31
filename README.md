@@ -5,7 +5,7 @@ Portafolio personal presentado como una placa de circuito en 3D. Cada componente
 **En línea:** https://anidroid1184.github.io/portfolio/
 
 - Cinco secciones con menú fijo: inicio, experiencia, proyectos, sobre mí y contacto.
-- Los proyectos van en tarjetas por categoría. Al abrir una, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
+- Los proyectos van en tarjetas: los nuevos primero, con su demo a un toque, y luego electrónica y otros. Cada detalle dice qué hace, cómo está hecho y en qué estado va. Al abrir una, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
 - Cada detalle tiene su propio enlace, por ejemplo `/portfolio/#pid`.
 - El monitor serial controla la placa: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Escribe `help` para ver todas las órdenes.
 - Español e inglés.
@@ -39,6 +39,6 @@ Cada push a `main` publica la página con GitHub Actions.
 ## Agregar un proyecto
 
 - **A la lista "Más proyectos":** agrega un elemento a `BOM` en `projects.ts`.
-- **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su dibujo en `signal-art.ts` y su modelo en `parts.ts`.
+- **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su dibujo en `signal-art.ts` y su modelo en `parts.ts` y su pista en `layout.ts`.
 
 Hecho con Angular y [three.js](https://threejs.org).

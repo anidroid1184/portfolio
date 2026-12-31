@@ -18,6 +18,7 @@ export const NETS: Partial<Record<PartId, number>> = {
   plc: 10,
   embedded: 11,
   sobremesa: 12,
+  tx: 13,
   about: 0,
 };
 
@@ -95,6 +96,17 @@ export function buildTraces(): Trace[] {
       net: 1,
       width: 0.15,
       points: route([-16, z * 1.3], [-MCU, z], -10 + Math.abs(z), 'x'),
+    });
+  }
+  // Editor de terminal: datos entre las pistas de alimentación.
+  for (const z of [-0.85, -0.55, 0.55, 0.85]) {
+    traces.push({
+      net: 13,
+      width: 0.15,
+      points: [
+        [-10, z],
+        [-MCU, z],
+      ],
     });
   }
   // Memorias y nodo de sensores a la derecha del chip.

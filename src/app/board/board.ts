@@ -38,7 +38,7 @@ import { GroupId, PartId, ProjectId, SECTIONS, stopProgress } from './stops';
   `,
 })
 export class Board implements AfterViewInit, OnDestroy {
-  readonly group = input<GroupId>('hardware');
+  readonly group = input<GroupId>('new');
   readonly project = input<ProjectId | null>(null);
   readonly picked = output<PartId>();
 
