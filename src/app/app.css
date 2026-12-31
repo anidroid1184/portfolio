@@ -1,4 +1,571 @@
-:host {
-	display: block;
-	min-height: 100dvh;
+.skip {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 30;
+  padding: 0.7rem 1rem;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Barra superior */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.bar a,
+.bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--silk);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bar a:hover,
+.bar button:hover {
+  background: #37184d;
+}
+
+.bar .brand {
+  margin-right: auto;
+  font-weight: 700;
+}
+
+.bar nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bar .mono {
+  color: var(--gold);
+}
+
+.narrow {
+  display: none;
+}
+
+/* Secciones: el texto queda fijo mientras la cámara mira la pieza. */
+main {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150svh;
+  padding: 0 clamp(1rem, 5vw, 5rem);
+}
+
+section > * {
+  pointer-events: auto;
+}
+
+.hero {
+  min-height: 100svh;
+  justify-content: center;
+}
+
+/* Oscurece la placa detrás del nombre para que se lea bien. */
+.hero::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 62vw;
+  height: 100svh;
+  background: linear-gradient(90deg, rgb(18 5 28 / 94%) 38%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.intro {
+  position: relative;
+  max-width: 34rem;
+  pointer-events: none;
+}
+
+.intro > * {
+  pointer-events: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+  font-weight: 350;
+  font-stretch: 100%;
+  letter-spacing: -0.015em;
+}
+
+h1 strong {
+  display: block;
+  font-size: 1.62em;
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.9;
+}
+
+.intro p {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+}
+
+.intro .role {
+  margin-top: 1.4rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.intro .action {
+  margin-top: 1.5rem;
+}
+
+.chip {
+  position: sticky;
+  bottom: 6svh;
+  width: min(27rem, 100%);
+  padding: 1.6rem 1.7rem 1.7rem;
+  border-radius: 6px 16px 16px;
+  background: var(--panel);
+}
+
+.long {
+  justify-content: flex-start;
+  min-height: 100svh;
+  padding-block: 5rem 40svh;
+}
+
+.chip.large {
+  position: static;
+  width: min(38rem, 100%);
+}
+
+.chip h2 {
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 750;
+  font-stretch: 88%;
+}
+
+.chip p {
+  margin: 0.75rem 0 0;
+  text-wrap: pretty;
+}
+
+.chip .kind {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.ref {
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid var(--silk);
+  color: var(--silk);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.chip .fact {
+  color: var(--muted);
+}
+
+.chip .status {
+  color: var(--gold);
+  font-weight: 550;
+}
+
+.chip .stack {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+}
+
+.chip .links {
+  margin-top: 1.1rem;
+}
+
+.links a:not(.action) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
+  text-underline-offset: 0.25em;
+}
+
+.links .action {
+  margin-right: -0.6rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.action:hover {
+  background: #ffd88a;
+}
+
+.action.quiet {
+  background: #42205a;
+  color: var(--silk);
+}
+
+.action.quiet:hover {
+  background: #573075;
+}
+
+/* Quién soy */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.person img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.pinout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.2rem;
+  margin: 1.2rem 0 0;
+}
+
+.pinout dt {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pinout dd {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+/* Controles que actúan sobre la placa */
+figure {
+  margin: 1rem 0 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.1;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: 60% 70%;
+}
+
+.widget {
+  margin-top: 1rem;
+}
+
+.widget button:not(.action) {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #42205a;
+  color: var(--silk);
+  font-size: 1.05rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s;
+}
+
+.widget button:not(.action):hover {
+  background: #573075;
+}
+
+.pid {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pid button {
+  width: 3.6rem;
+}
+
+.chip .pid p {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+}
+
+.pid strong {
+  display: block;
+  color: var(--gold);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.states li {
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  background: #321546;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.states li.on {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.tracks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tracks span {
+  margin-left: 0.4rem;
+  color: var(--muted);
+}
+
+.widget.tracks button.on {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.bits .row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.3rem;
+}
+
+.widget.bits .row button {
+  min-width: 0;
+  font-size: 1.2rem;
+}
+
+.widget.bits .row button.on {
+  background: var(--signal);
+  color: #06250f;
+}
+
+.ops {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+
+.widget .ops button {
+  flex: 1;
+}
+
+.ops output {
+  min-width: 4rem;
+  color: var(--signal);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Listas */
+.bom,
+.jobs {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem 1.8rem;
+}
+
+.bom h3,
+.jobs h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.bom p {
+  margin-top: 0.25rem;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.bom .links {
+  margin-top: 0;
+}
+
+.jobs li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.jobs li + li {
+  border-top: 1px solid var(--line);
+}
+
+.jobs p {
+  margin: 0.25rem 0 0;
+}
+
+.jobs .period {
+  margin: 0;
+  color: var(--gold);
+}
+
+.jobs .place {
+  color: var(--muted);
+}
+
+.email {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+#contact {
+  min-height: 130svh;
+}
+
+@media (max-width: 899px) {
+  .bar nav,
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+
+  .bar {
+    padding: 0.6rem 0.75rem;
+  }
+
+  section {
+    padding: 0 0.75rem;
+  }
+
+  .hero {
+    justify-content: flex-end;
+    padding: 0 1.25rem 2rem;
+  }
+
+  .hero::before {
+    position: absolute;
+    inset: 46svh 0 auto;
+    width: auto;
+    height: 74svh;
+    background: linear-gradient(
+      transparent,
+      rgb(18 5 28 / 88%) 26%,
+      rgb(18 5 28 / 88%) 62%,
+      transparent
+    );
+    content: '';
+    pointer-events: none;
+  }
+
+  .chip {
+    bottom: 0.75rem;
+    padding: 1.2rem 1.2rem 1.3rem;
+  }
+
+  .chip,
+  .chip.large {
+    width: 100%;
+  }
+
+  .chip:not(.large) {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  .chip p {
+    margin-top: 0.6rem;
+  }
+
+  .email {
+    font-size: 0.8rem;
+  }
+
+  .long {
+    padding-block: 4.5rem 45svh;
+  }
+
+  figure img {
+    aspect-ratio: 2.9;
+  }
+}
+
+@media (max-width: 520px) {
+  .bom {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
 }

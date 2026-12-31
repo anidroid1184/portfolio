@@ -1,0 +1,118 @@
+dialog {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 20;
+  width: min(27rem, calc(100vw - 1.5rem));
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-deep);
+  color: var(--silk);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+header span {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.log {
+  height: min(13rem, 28svh);
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.log p {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #a6e3f7;
+}
+
+.log .in {
+  color: var(--gold);
+}
+
+.log .in::before {
+  content: '> ';
+}
+
+.log .error {
+  color: #ff9d8a;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+form span {
+  color: var(--gold);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  /* 16 px evita que el celular haga zoom al escribir. */
+  font-size: 1rem;
+}
+
+form button {
+  height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  dialog {
+    inset: auto 0.75rem 0.75rem;
+    width: auto;
+  }
+}

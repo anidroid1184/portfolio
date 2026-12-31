@@ -1,1 +1,271 @@
-<router-outlet />
+<a class="skip" href="#about" (click)="$event.preventDefault(); goTo('about')">{{ t(ui.skip) }}</a>
+
+<app-board (picked)="goTo($event)" />
+
+<header class="bar">
+  <a class="brand" href="#top" (click)="$event.preventDefault(); goTo('top')">J. S. Valencia</a>
+  <nav [attr.aria-label]="i18n.isEs() ? 'Secciones' : 'Sections'">
+    <a href="#roaster" (click)="$event.preventDefault(); goTo('roaster')">{{ t(ui.projects) }}</a>
+    <a href="#experience" (click)="$event.preventDefault(); goTo('experience')">{{
+      t(ui.experience)
+    }}</a>
+    <a href="#contact" (click)="$event.preventDefault(); goTo('contact')">{{ t(ui.contact) }}</a>
+  </nav>
+  <button type="button" [attr.aria-expanded]="monitor.open()" (click)="monitor.toggle()">
+    <span class="mono" aria-hidden="true">&gt;_</span>
+    <span class="wide">{{ t(ui.monitor) }}</span>
+    <span class="narrow">Serial</span>
+  </button>
+  <button
+    type="button"
+    class="lang"
+    (click)="i18n.toggle()"
+    [attr.aria-label]="i18n.isEs() ? 'Switch to English' : 'Cambiar a español'"
+  >
+    {{ i18n.isEs() ? 'EN' : 'ES' }}
+  </button>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <div class="intro">
+      <h1>Juan Sebastián <strong>Valencia</strong></h1>
+      <p class="role">{{ t(ui.role) }}</p>
+      <p>{{ t(state.sceneAvailable() ? ui.intro : ui.introFlat) }}</p>
+      <button type="button" class="action" (click)="goTo('roaster')">
+        {{ t(ui.seeProjects) }}
+      </button>
+    </div>
+  </section>
+
+  <section id="about">
+    <article class="chip" data-solid>
+      <div class="person">
+        <img src="avatar.jpeg" width="76" height="76" [alt]="t(ui.photoAlt)" />
+        <h2>{{ t(ui.about) }}</h2>
+      </div>
+      <p>{{ t(ui.aboutText) }}</p>
+      <dl class="pinout">
+        @for (skill of skills; track skill.items) {
+          <div>
+            <dt>{{ t(skill.name) }}</dt>
+            <dd>{{ skill.items }}</dd>
+          </div>
+        }
+      </dl>
+    </article>
+  </section>
+
+  @for (group of groups; track $index) {
+    @for (project of group.projects; track project.id) {
+      <section [id]="project.id" [attr.aria-labelledby]="project.id + '-name'">
+        <article class="chip" data-solid>
+          <p class="kind">
+            <span class="ref mono">{{ project.ref }}</span>
+            {{ t(group.title) }}
+          </p>
+          <h2 [id]="project.id + '-name'">{{ t(project.name) }}</h2>
+          <p>{{ t(project.summary) }}</p>
+          @if (project.status; as status) {
+            <p class="status">{{ t(status) }}</p>
+          }
+          @for (fact of project.facts; track $index) {
+            <p class="fact">{{ t(fact) }}</p>
+          }
+
+          @switch (project.widget) {
+            @case ('photo') {
+              <figure>
+                <img
+                  src="tostadora.webp"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  [alt]="t(ui.roastPhoto)"
+                />
+              </figure>
+            }
+            @case ('pid') {
+              <div class="widget pid">
+                <button
+                  type="button"
+                  (click)="state.nudgeSetpoint(-5)"
+                  [attr.aria-label]="t(ui.cooler)"
+                >
+                  −5
+                </button>
+                <p aria-live="polite">
+                  {{ t(ui.target) }} <strong class="mono">{{ state.setpoint() }} °C</strong>
+                </p>
+                <button
+                  type="button"
+                  (click)="state.nudgeSetpoint(5)"
+                  [attr.aria-label]="t(ui.hotter)"
+                >
+                  +5
+                </button>
+              </div>
+            }
+            @case ('robot') {
+              <ol class="widget states">
+                @for (entry of robotStates; track entry[0]) {
+                  <li [class.on]="state.robotState() === entry[0]">{{ t(entry[1]) }}</li>
+                }
+              </ol>
+            }
+            @case ('audio') {
+              <div class="widget tracks">
+                @for (track of tracks; track track) {
+                  <button
+                    type="button"
+                    [class.on]="state.track() === track"
+                    [attr.aria-label]="t(ui.track) + ' ' + (track + 1)"
+                    (click)="audio.tap(track)"
+                  >
+                    {{ track + 1 }}
+                  </button>
+                }
+                <span aria-live="polite">{{
+                  t(state.track() === null ? ui.silent : state.paused() ? ui.paused : ui.playing)
+                }}</span>
+              </div>
+            }
+            @case ('bits') {
+              <div class="widget bits">
+                <div class="row">
+                  @for (bit of bits; track bit) {
+                    <button
+                      type="button"
+                      class="mono"
+                      [class.on]="bitOn(bit)"
+                      [attr.aria-pressed]="bitOn(bit)"
+                      [attr.aria-label]="t(ui.bit) + ' ' + bit"
+                      (click)="state.toggleBit(bit)"
+                    >
+                      {{ bitOn(bit) ? 1 : 0 }}
+                    </button>
+                  }
+                </div>
+                <div class="ops mono">
+                  <button type="button" (click)="state.byteOp('shl')" aria-label="Shift left">
+                    &lt;&lt; 1
+                  </button>
+                  <button type="button" (click)="state.byteOp('shr')" aria-label="Shift right">
+                    &gt;&gt; 1
+                  </button>
+                  <button type="button" (click)="state.byteOp('not')" aria-label="NOT">~</button>
+                  <button type="button" (click)="state.byteOp('inc')" aria-label="+1">+1</button>
+                  <output [attr.aria-label]="binary()">{{ hex() }}</output>
+                </div>
+              </div>
+            }
+            @case ('serial') {
+              <button
+                type="button"
+                class="widget action quiet"
+                (click)="monitor.open() || monitor.toggle()"
+              >
+                {{ t(ui.openMonitor) }}
+              </button>
+            }
+          }
+
+          <p class="stack">{{ project.stack.join(' · ') }}</p>
+          <p class="links">
+            @if (project.demo) {
+              <a class="action" [href]="project.demo" target="_blank" rel="noopener">{{
+                t(ui.demo)
+              }}</a>
+            }
+            @if (project.id === 'roaster') {
+              <a
+                class="action"
+                href="https://github.com/anidroid1184/diy-coffee-roasting-system/blob/main/assets/test_roaster.mp4"
+                target="_blank"
+                rel="noopener"
+                >{{ t(ui.watchVideo) }}</a
+              >
+            }
+            @if (project.code) {
+              <a class="action quiet" [href]="project.code" target="_blank" rel="noopener">{{
+                t(ui.code)
+              }}</a>
+            }
+          </p>
+        </article>
+      </section>
+    }
+  }
+
+  <section id="bom" class="long">
+    <article class="chip large" data-solid>
+      <h2>{{ t(ui.bomTitle) }}</h2>
+      <p>{{ t(ui.bomText) }}</p>
+      <ul class="bom">
+        @for (item of bom; track item.code) {
+          <li>
+            <h3>{{ t(item.name) }}</h3>
+            <p>{{ t(item.summary) }}</p>
+            <p class="stack">{{ item.stack }}</p>
+            <p class="links">
+              @if (item.demo) {
+                <a
+                  [href]="item.demo"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="t(ui.demoOf) + ' ' + t(item.name)"
+                  >Demo</a
+                >
+              }
+              <a
+                [href]="item.code"
+                target="_blank"
+                rel="noopener"
+                [attr.aria-label]="t(ui.codeOf) + ' ' + t(item.name)"
+                >{{ t(ui.code) }}</a
+              >
+            </p>
+          </li>
+        }
+      </ul>
+    </article>
+  </section>
+
+  <section id="experience" class="long">
+    <article class="chip large" data-solid>
+      <h2>{{ t(ui.experience) }}</h2>
+      <ol class="jobs">
+        @for (job of jobs; track $index) {
+          <li>
+            <p class="period">{{ t(job.period) }}</p>
+            <div>
+              <h3>{{ t(job.role) }}</h3>
+              <p class="place">{{ job.place }}</p>
+              <p>{{ t(job.detail) }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </article>
+  </section>
+
+  <section id="contact">
+    <article class="chip" data-solid>
+      <h2>{{ t(ui.contact) }}</h2>
+      <p>{{ t(ui.contactText) }}</p>
+      <p class="email mono">{{ links.email }}</p>
+      <p class="links">
+        <a class="action" [href]="'mailto:' + links.email">{{ t(ui.write) }}</a>
+        <button type="button" class="action quiet" (click)="copyEmail()">
+          <span aria-live="polite">{{ t(copyStatus() ?? ui.copy) }}</span>
+        </button>
+      </p>
+      <p class="links">
+        <a [href]="links.github" target="_blank" rel="noopener">GitHub</a>
+        <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </article>
+  </section>
+</main>
+
+<app-monitor #monitor (navigate)="goTo($event)" />

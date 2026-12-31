@@ -1,84 +1,42 @@
-# LadingPortafolio
+# Portafolio de Juan Sebastián Valencia Londoño
 
-Portafolio personal (Angular) de Juan Sebastián Valencia Londoño. Landing con estética de consola de operador y sección de proyectos (embedded, demos en línea y experimentos Python).
+Portafolio personal presentado como una placa de circuito en 3D. Cada componente es un proyecto y funciona: el horno sigue un lazo PID, el carro esquiva obstáculos y los ocho LED muestran un byte que se puede cambiar.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+**En línea:** https://anidroid1184.github.io/portfolio/
 
-## Proyectos destacados
+- La cámara recorre la placa al bajar por la página. También se puede tocar un componente para ir a su proyecto.
+- El monitor serial controla la placa: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Escribe `help` para ver todas las órdenes.
+- Español e inglés.
+- Respeta la preferencia de movimiento reducido y sigue siendo legible si el navegador no tiene WebGL.
 
-Orden en la landing (`#projects`): primero los maduros/en línea; al final los experimentos Python mid-level.
+## Desarrollo
 
-### Listos / en línea
-
-| Proyecto | Resumen | Código | Demo |
-| --- | --- | --- | --- |
-| **Embedded Labs** | Lab visual de bits/máscaras (React + Rust Axum). | [repo](https://github.com/anidroid1184/embedded_labs) | [Pages](https://anidroid1184.github.io/embedded_labs/) |
-| **OpsHub** | Consola operativa multi-rol (demo estática). | [repo](https://github.com/anidroid1184/opshub-demo) | [Pages](https://anidroid1184.github.io/opshub-demo/) |
-| **Vía Transfer** | Estimador de transferencia vehicular (demo estática). | [repo](https://github.com/anidroid1184/via-transfer-demo) | [Pages](https://anidroid1184.github.io/via-transfer-demo/) |
-| **AdLens** | Lectura de creativos publicitarios con mock. | [repo](https://github.com/anidroid1184/adlens-demo) | [Pages](https://anidroid1184.github.io/adlens-demo/) |
-
-### Experimentos Python (al final)
-
-| Proyecto | Resumen | Código | Demo |
-| --- | --- | --- | --- |
-| **Forge API** | API REST FastAPI con JWT, CRUD con ownership, Pydantic y rate limiting. | [repo](https://github.com/anidroid1184/forge-api) | [Pages](https://anidroid1184.github.io/forge-api/) |
-| **Dispatch Q** | Cola de tareas con retries, backoff y DLQ; FastAPI + CLI sobre Redis/ARQ. | [repo](https://github.com/anidroid1184/dispatch-q) | [Pages](https://anidroid1184.github.io/dispatch-q/) |
-| **Pipe Quality** | Pipeline ETL ingest → transform → validate → load con quality gates (CSV/JSON → SQLite). | [repo](https://github.com/anidroid1184/pipe-quality) | [Pages](https://anidroid1184.github.io/pipe-quality/) |
-| **Hook Relay** | Relay de webhooks con HMAC, anti-replay, idempotencia y outbox. | [repo](https://github.com/anidroid1184/hook-relay) | [Pages](https://anidroid1184.github.io/hook-relay/) |
-| **Pulse Obs** | Observabilidad de referencia: health/ready, Prometheus, structlog y config fail-fast. | [repo](https://github.com/anidroid1184/pulse-obs) | [Pages](https://anidroid1184.github.io/pulse-obs/) |
-
-## Development server
-
-To start a local development server, run:
+Necesita Node 22.
 
 ```bash
-ng serve
+npm ci
+npm start      # http://localhost:4200
+npm test       # pruebas con Vitest
+npm run build  # queda en dist/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Cada push a `main` publica la página con GitHub Actions.
 
-## Code scaffolding
+## Dónde está cada cosa
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Ruta                            | Contenido                                              |
+| ------------------------------- | ------------------------------------------------------ |
+| `src/app/content/projects.ts`   | Proyectos, textos y enlaces en los dos idiomas         |
+| `src/app/content/profile.ts`    | Perfil, experiencia, contacto y textos de la interfaz  |
+| `src/app/board/stops.ts`        | Paradas de la cámara, en el orden de la página         |
+| `src/app/board/sim.ts`          | Simulaciones: PID, carro, tueste y operaciones de byte |
+| `src/app/board/scene/parts.ts`  | Modelos 3D de cada componente                          |
+| `src/app/board/scene/layout.ts` | Pistas entre los componentes y el chip central         |
+| `src/app/monitor/`              | Monitor serial y sus órdenes                           |
 
-```bash
-ng generate component component-name
-```
+## Agregar un proyecto
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **A la lista "Más proyectos":** agrega un elemento a `BOM` en `projects.ts`.
+- **Con su propio componente:** agrega el proyecto a `GROUPS`, su parada en `stops.ts` en la misma posición y su modelo en `parts.ts`. Una prueba revisa que las secciones y las paradas coincidan.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Hecho con Angular y [three.js](https://threejs.org).
