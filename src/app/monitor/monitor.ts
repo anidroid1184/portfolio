@@ -1,8 +1,7 @@
 import { Component, ElementRef, effect, inject, output, signal, viewChild } from '@angular/core';
-import { StopId } from '../board/stops';
 import { UI } from '../content/profile';
 import { I18nService } from '../core/services/i18n/i18n.service';
-import { CommandService } from './command.service';
+import { CommandService, Place } from './command.service';
 
 @Component({
   selector: 'app-monitor',
@@ -49,7 +48,7 @@ import { CommandService } from './command.service';
   styleUrl: './monitor.css',
 })
 export class Monitor {
-  readonly navigate = output<StopId>();
+  readonly navigate = output<Place>();
   readonly open = signal(false);
 
   protected readonly ui = UI;

@@ -1,14 +1,14 @@
 dialog {
   position: fixed;
   inset: auto 1rem 1rem auto;
-  z-index: 20;
+  z-index: 40;
   width: min(27rem, calc(100vw - 1.5rem));
   margin: 0;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--petrol-light);
   border-radius: 10px;
-  background: var(--panel-deep);
-  color: var(--silk);
+  background: var(--ground);
+  color: var(--paper);
 }
 
 header {
@@ -16,7 +16,7 @@ header {
   align-items: center;
   gap: 0.75rem;
   padding: 0.4rem 0.4rem 0.4rem 1rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--petrol-light);
 }
 
 h2 {
@@ -27,7 +27,7 @@ h2 {
 
 header span {
   flex: 1;
-  color: var(--muted);
+  color: var(--mist);
   font-size: 0.8rem;
 }
 
@@ -60,11 +60,11 @@ header span {
 .log p {
   margin: 0;
   white-space: pre-wrap;
-  color: #a6e3f7;
+  color: var(--sky);
 }
 
 .log .in {
-  color: var(--gold);
+  color: var(--yellow);
 }
 
 .log .in::before {
@@ -80,11 +80,11 @@ form {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.5rem 0.5rem 1rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--petrol-light);
 }
 
 form span {
-  color: var(--gold);
+  color: var(--yellow);
 }
 
 input {
@@ -103,7 +103,7 @@ form button {
   padding: 0 1rem;
   border: 0;
   border-radius: 6px;
-  background: var(--gold);
+  background: var(--yellow);
   color: var(--ink);
   font: inherit;
   font-weight: 650;

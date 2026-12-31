@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-/** Paleta de la placa: máscara color ciruela, oro ENIG y serigrafía clara. */
+/** Paleta de la placa: máscara verde petróleo, oro ENIG y serigrafía clara. */
 export const COLORS = {
-  mask: 0x3d1457,
-  silk: '#f3ecdf',
-  glow: 0xffb347,
+  mask: 0x0a5560,
+  silk: '#f1f7f6',
+  glow: 0xffc23d,
 } as const;
 
 const standard = (color: number, roughness: number, metalness = 0) =>
@@ -96,21 +96,17 @@ export class Batch {
 export function silkLabel(
   text: string,
   height: number,
-  options: { color?: string; weight?: number; stretch?: string } = {},
+  options: { color?: string; weight?: number } = {},
 ): THREE.Mesh {
-  const { color = COLORS.silk, weight = 600, stretch = 'condensed' } = options;
+  const { color = COLORS.silk, weight = 600 } = options;
   const px = 96;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  const font = `${weight} ${px}px "Saira Variable", sans-serif`;
-  const setup = () => {
-    ctx.font = font;
-    if ('fontStretch' in ctx) ctx.fontStretch = stretch as CanvasFontStretch;
-  };
-  setup();
+  const font = `${weight} ${px}px "Funnel Display Variable", sans-serif`;
+  ctx.font = font;
   canvas.width = Math.ceil(ctx.measureText(text).width) + 16;
   canvas.height = px * 1.25;
-  setup();
+  ctx.font = font;
   ctx.fillStyle = color;
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 8, canvas.height / 2);

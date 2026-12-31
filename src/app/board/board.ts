@@ -4,13 +4,15 @@ import {
   ElementRef,
   NgZone,
   OnDestroy,
+  effect,
   inject,
+  input,
   output,
   viewChild,
 } from '@angular/core';
 import { BoardState } from './board-state';
 import type { BoardEngine } from './scene/engine';
-import { STOPS, StopId, stopProgress } from './stops';
+import { GroupId, PartId, ProjectId, SECTIONS, stopProgress } from './stops';
 
 /** Fondo 3D fijo. Carga three.js aparte para que el texto aparezca de inmediato. */
 @Component({
@@ -36,7 +38,9 @@ import { STOPS, StopId, stopProgress } from './stops';
   `,
 })
 export class Board implements AfterViewInit, OnDestroy {
-  readonly picked = output<StopId>();
+  readonly group = input<GroupId>('hardware');
+  readonly project = input<ProjectId | null>(null);
+  readonly picked = output<PartId>();
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly zone = inject(NgZone);
@@ -44,6 +48,16 @@ export class Board implements AfterViewInit, OnDestroy {
   private readonly cleanup = new AbortController();
   private engine?: BoardEngine;
   private resizeObserver?: ResizeObserver;
+
+  constructor() {
+    effect(() => {
+      // Se leen antes de usar el motor: así el efecto los sigue aunque aún no haya cargado.
+      const group = this.group();
+      const project = this.project();
+      this.engine?.setGroup(group);
+      this.engine?.setFocus(project);
+    });
+  }
 
   ngAfterViewInit(): void {
     void this.zone.runOutsideAngular(() => this.load());
@@ -60,7 +74,7 @@ export class Board implements AfterViewInit, OnDestroy {
     try {
       const [{ BoardEngine }] = await Promise.all([
         import('./scene/engine'),
-        document.fonts?.load('600 40px "Saira Variable"'),
+        document.fonts?.load('600 40px "Funnel Display Variable"'),
         document.fonts?.load('700 40px "JetBrains Mono"'),
       ]);
       if (this.cleanup.signal.aborted) return;
@@ -74,6 +88,8 @@ export class Board implements AfterViewInit, OnDestroy {
       this.state.sceneAvailable.set(false);
       return;
     }
+    this.engine.setGroup(this.group());
+    this.engine.setFocus(this.project());
     this.listen(canvas);
     this.engine.start();
     canvas.classList.add('ready');
@@ -109,7 +125,7 @@ export class Board implements AfterViewInit, OnDestroy {
   }
 
   private updateProgress(): void {
-    const spans = STOPS.map(({ id }) => {
+    const spans = SECTIONS.map((id) => {
       const rect = document.getElementById(id)?.getBoundingClientRect();
       return { top: rect?.top ?? 0, bottom: rect?.bottom ?? 0 };
     });

@@ -1,8 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { AudioService } from '../board/audio.service';
 import { BoardState } from '../board/board-state';
-import { StopId } from '../board/stops';
-import { GROUPS, Text } from '../content/projects';
+import { ProjectId, SectionId } from '../board/stops';
+import { PROJECTS, Text } from '../content/projects';
 import { I18nService } from '../core/services/i18n/i18n.service';
 
 export interface Line {
@@ -10,12 +10,14 @@ export interface Line {
   text: string;
 }
 
-const PLACES: Record<string, StopId> = {
+export type Place = SectionId | ProjectId;
+
+const PLACES: Record<string, SectionId> = {
   home: 'top',
   inicio: 'top',
   whoami: 'about',
-  projects: 'roaster',
-  proyectos: 'roaster',
+  projects: 'projects',
+  proyectos: 'projects',
   experience: 'experience',
   experiencia: 'experience',
   contact: 'contact',
@@ -48,7 +50,7 @@ export class CommandService {
   private cursor = 0;
 
   /** Ejecuta la orden y devuelve la sección a la que debe ir la página, si hay una. */
-  run(input: string): StopId | null {
+  run(input: string): Place | null {
     const text = input.trim();
     if (!text) return null;
     this.history.push(text);
@@ -76,13 +78,10 @@ export class CommandService {
       case 'play':
         return this.play(argument);
       case 'ls':
-        for (const group of GROUPS) {
-          for (const p of group.projects)
-            this.print('out', `${p.id.padEnd(13)} ${this.i18n.t(p.name)}`);
-        }
+        for (const p of PROJECTS) this.print('out', `${p.id.padEnd(13)} ${this.i18n.t(p.name)}`);
         return null;
       case 'go': {
-        const project = GROUPS.flatMap((g) => g.projects).find((p) => p.id === argument);
+        const project = PROJECTS.find((p) => p.id === argument);
         if (project) return this.go(project.id);
         return this.fail({
           es: 'Escribe "ls" para ver los nombres.',
@@ -102,7 +101,7 @@ export class CommandService {
     return this.history[this.cursor] ?? '';
   }
 
-  private led(argument: string): StopId | null {
+  private led(argument: string): Place | null {
     if (argument !== 'on' && argument !== 'off') {
       return this.fail({ es: 'Usa: led on | off', en: 'Usage: led on | off' });
     }
@@ -111,7 +110,7 @@ export class CommandService {
     return null;
   }
 
-  private temperature(argument: string): StopId | null {
+  private temperature(argument: string): Place | null {
     const value = Number(argument);
     if (!argument || !Number.isFinite(value)) {
       return this.fail({ es: 'Usa: temp 180', en: 'Usage: temp 180' });
@@ -121,7 +120,7 @@ export class CommandService {
     return 'pid';
   }
 
-  private byte(argument: string): StopId | null {
+  private byte(argument: string): Place | null {
     const value = Number(argument);
     if (!argument || !Number.isInteger(value) || value < 0 || value > 255) {
       return this.fail({
@@ -134,7 +133,7 @@ export class CommandService {
     return 'embedded';
   }
 
-  private play(argument: string): StopId | null {
+  private play(argument: string): Place | null {
     const track = Number(argument);
     if (!Number.isInteger(track) || track < 1 || track > 5) {
       return this.fail({ es: 'Usa: play 1 a 5', en: 'Usage: play 1 to 5' });
@@ -144,7 +143,7 @@ export class CommandService {
     return 'audio';
   }
 
-  private go(stop: StopId): StopId {
+  private go(stop: Place): Place {
     this.print('out', 'OK');
     return stop;
   }

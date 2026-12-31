@@ -25,7 +25,8 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/saira/wdth.css",
+              "node_modules/@fontsource-variable/funnel-display/wght.css",
+              "node_modules/@fontsource-variable/funnel-sans/wght.css",
               "node_modules/@fontsource/jetbrains-mono/latin-400.css",
               "node_modules/@fontsource/jetbrains-mono/latin-700.css",
               "src/styles.css"

@@ -1,14 +1,19 @@
 :root {
   color-scheme: dark;
-  --ground: #12051c;
-  --panel: #1f0b2e;
-  --panel-deep: #150720;
-  --line: #573470;
-  --silk: #f3ecdf;
-  --muted: #bfaecb;
-  --gold: #f2bd55;
-  --ink: #1b0828;
-  --signal: #49f28a;
+
+  /* Verde petróleo de la placa, blanco de hoja técnica y cuatro tintas. */
+  --ground: #04252c;
+  --petrol: #0b4a54;
+  --petrol-light: #17636e;
+  --ink: #06282f;
+  --paper: #f1f7f6;
+  --soft: #46646a;
+  --mist: #b9d5d6;
+  --vermilion: #ff6a3d;
+  --yellow: #ffc83d;
+  --sky: #8adbe6;
+  --signal: #35d07f;
+  --display: 'Funnel Display Variable', system-ui, sans-serif;
 }
 
 *,
@@ -26,8 +31,8 @@ body {
   margin: 0;
   overflow-x: clip;
   background: var(--ground);
-  color: var(--silk);
-  font-family: 'Saira Variable', system-ui, sans-serif;
+  color: var(--paper);
+  font-family: 'Funnel Sans Variable', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
@@ -42,11 +47,11 @@ input {
 }
 
 :focus-visible {
-  outline: 2px solid var(--silk);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--yellow);
   color: var(--ink);
 }

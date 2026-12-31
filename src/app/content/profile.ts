@@ -9,6 +9,18 @@ export const LINKS = {
 const both = (value: string): Text => ({ es: value, en: value });
 
 export const UI = {
+  home: { es: 'Inicio', en: 'Home' },
+  aboutShort: { es: 'Sobre mí', en: 'About' },
+  work: { es: 'Trabajo e investigación', en: 'Work and research' },
+  study: { es: 'Formación', en: 'Education' },
+  more: { es: 'Más', en: 'More' },
+  projectsText: {
+    es: 'Elige una categoría y toca una tarjeta para ver el proyecto en la placa.',
+    en: 'Pick a category and tap a card to see the project on the board.',
+  },
+  previous: { es: 'Anterior', en: 'Previous' },
+  next: { es: 'Siguiente', en: 'Next' },
+  open: { es: 'Ver', en: 'See' },
   skip: { es: 'Saltar al contenido', en: 'Skip to content' },
   projects: { es: 'Proyectos', en: 'Projects' },
   experience: { es: 'Experiencia', en: 'Experience' },
@@ -19,13 +31,14 @@ export const UI = {
     en: 'Electronics engineering, firmware and the software that connects them.',
   },
   intro: {
-    es: 'Esta placa es mi portafolio: cada componente es un proyecto y funciona. Baja para seguir la corriente o toca uno.',
-    en: 'This board is my portfolio: each component is a project, and it works. Scroll to follow the current, or tap one.',
+    es: 'La placa del fondo es mi portafolio: cada componente es un proyecto. Toca uno para abrirlo.',
+    en: 'The board behind this text is my portfolio: each component is a project. Tap one to open it.',
   },
   introFlat: {
     es: 'Cada proyecto incluye su código y, si está en línea, su demo.',
     en: 'Each project links to its code and, when it is online, its demo.',
   },
+  seeExperience: { es: 'Ver experiencia', en: 'See experience' },
   seeProjects: { es: 'Ver proyectos', en: 'See projects' },
   about: { es: 'Quién soy', en: 'About me' },
   aboutText: {
@@ -40,11 +53,6 @@ export const UI = {
   demo: { es: 'Abrir demo', en: 'Open demo' },
   codeOf: { es: 'Código de', en: 'Code for' },
   demoOf: { es: 'Demo de', en: 'Demo of' },
-  bomTitle: { es: 'Más proyectos', en: 'More projects' },
-  bomText: {
-    es: 'Servicios de backend, demos web y prácticas de Arduino.',
-    en: 'Backend services, web demos and Arduino exercises.',
-  },
   contactText: {
     es: '¿Tienes un circuito, un sensor o una idea por armar? Escríbeme.',
     en: 'Do you have a circuit, a sensor or an idea to build? Write to me.',
@@ -91,6 +99,7 @@ export const SKILLS: { name: Text; items: string }[] = [
 ];
 
 export interface Job {
+  kind: 'work' | 'study';
   period: Text;
   role: Text;
   place: string;
@@ -99,6 +108,7 @@ export interface Job {
 
 export const JOBS: Job[] = [
   {
+    kind: 'work',
     period: { es: '2024 a hoy', en: '2024 to today' },
     role: {
       es: 'Desarrollador freelance, embebidos y backend',
@@ -111,6 +121,7 @@ export const JOBS: Job[] = [
     },
   },
   {
+    kind: 'work',
     period: { es: '2024 a 2026', en: '2024 to 2026' },
     role: {
       es: 'Monitor universitario e investigador visitante',
@@ -123,6 +134,7 @@ export const JOBS: Job[] = [
     },
   },
   {
+    kind: 'work',
     period: { es: '2023 a hoy', en: '2023 to today' },
     role: { es: 'Contribuidor open source', en: 'Open source contributor' },
     place: 'GitHub',
@@ -132,6 +144,7 @@ export const JOBS: Job[] = [
     },
   },
   {
+    kind: 'study',
     period: { es: '2021 a 2026', en: '2021 to 2026' },
     role: { es: 'Ingeniería Electrónica', en: 'Electronics Engineering' },
     place: 'Universidad del Valle',
@@ -141,6 +154,7 @@ export const JOBS: Job[] = [
     },
   },
   {
+    kind: 'study',
     period: both('2024'),
     role: { es: 'Técnico en Desarrollo de Software', en: 'Software Development Technician' },
     place: 'SENA · SENATEC (MinTIC)',

@@ -1,4 +1,4 @@
-import { STOPS, stopProgress } from './stops';
+import { SECTIONS, sectionView, stopProgress } from './stops';
 import { route } from './scene/traces';
 
 describe('stopProgress', () => {
@@ -25,8 +25,14 @@ describe('stopProgress', () => {
     }
   });
 
-  it('no repite paradas', () => {
-    expect(new Set(STOPS.map((s) => s.id)).size).toBe(STOPS.length);
+  it('la vista de proyectos cambia con la categoría y las demás no', () => {
+    const targets = (['hardware', 'learning', 'products', 'more'] as const).map((g) =>
+      sectionView('projects', g).target.join(),
+    );
+    expect(new Set(targets).size).toBe(4);
+    for (const id of SECTIONS.filter((s) => s !== 'projects')) {
+      expect(sectionView(id, 'hardware')).toEqual(sectionView(id, 'more'));
+    }
   });
 });
 

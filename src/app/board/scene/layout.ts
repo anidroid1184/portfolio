@@ -1,11 +1,11 @@
-import type { StopId } from '../stops';
+import type { PartId } from '../stops';
 import { Trace, route } from './traces';
 
 export const BOARD = { width: 76, depth: 48, thickness: 0.7 } as const;
 export const POWER_ORIGIN = [-36, 0] as const;
 
 /** Cada red conecta un componente con el microcontrolador central. */
-export const NETS: Partial<Record<StopId, number>> = {
+export const NETS: Partial<Record<PartId, number>> = {
   solar: 1,
   roaster: 2,
   pid: 3,

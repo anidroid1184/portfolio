@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { BoardState } from '../board-state';
-import { STOPS, Stop, StopId } from '../stops';
+import { GroupId, PROJECT_VIEWS, PartId, ProjectId, SECTIONS, View, sectionView } from '../stops';
 import { Batch, COLORS, Led, Materials, createMaterials, silkLabel } from './kit';
 import { BOARD, NETS, POWER_ORIGIN, buildTraces } from './layout';
 import { Part, buildParts } from './parts';
@@ -37,7 +37,10 @@ export class BoardEngine {
   private readonly raycaster = new THREE.Raycaster();
 
   private progress = 0;
-  private shown = 0;
+  private group: GroupId = 'hardware';
+  private focus: ProjectId | null = null;
+  /** Vista que se dibuja: persigue a la deseada con suavidad. */
+  private pose?: Pose;
   private width = 1;
   private height = 1;
   private pixelRatio: number;
@@ -57,8 +60,8 @@ export class BoardEngine {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.pixelRatio = Math.min(window.devicePixelRatio, 1.75);
 
-    this.scene.background = new THREE.Color(0x12051c);
-    this.scene.fog = new THREE.Fog(0x12051c, 48, 130);
+    this.scene.background = new THREE.Color(0x04252c);
+    this.scene.fog = new THREE.Fog(0x04252c, 48, 130);
     this.addLights();
     this.addBoard();
     this.parts = buildParts(this.materials);
@@ -87,12 +90,22 @@ export class BoardEngine {
     this.progress = value;
   }
 
+  /** Categoría visible en la sección de proyectos. */
+  setGroup(group: GroupId): void {
+    this.group = group;
+  }
+
+  /** Lleva la cámara a un proyecto, o la devuelve a la sección con `null`. */
+  setFocus(project: ProjectId | null): void {
+    this.focus = project;
+  }
+
   setPointer(x: number, y: number): void {
     this.pointer.set((x / this.width) * 2 - 1, (y / this.height) * 2 - 1);
   }
 
   /** Componente que hay bajo un punto de la pantalla. */
-  pick(x: number, y: number): StopId | null {
+  pick(x: number, y: number): PartId | null {
     this.raycaster.setFromCamera(
       new THREE.Vector2((x / this.width) * 2 - 1, 1 - (y / this.height) * 2),
       this.camera,
@@ -103,7 +116,7 @@ export class BoardEngine {
     );
     let node: THREE.Object3D | null = hits[0]?.object ?? null;
     while (node && !node.userData['stop']) node = node.parent;
-    return (node?.userData['stop'] as StopId | undefined) ?? null;
+    return (node?.userData['stop'] as PartId | undefined) ?? null;
   }
 
   resize(): void {
@@ -131,7 +144,7 @@ export class BoardEngine {
     key.shadow.bias = -0.0006;
     key.shadow.normalBias = 0.04;
     key.shadow.radius = 3;
-    const rim = new THREE.DirectionalLight(0x9a7bff, 1.1);
+    const rim = new THREE.DirectionalLight(0x86e4f2, 0.8);
     rim.position.set(30, 14, -34);
     this.scene.add(key, rim);
   }
@@ -152,7 +165,7 @@ export class BoardEngine {
     );
     traces.receiveShadow = true;
     this.scene.add(base, traces, this.addSmallParts(), this.addVias());
-    const title = silkLabel('VALENCIA LONDOÑO', 1.5, { weight: 700, stretch: 'normal' });
+    const title = silkLabel('VALENCIA LONDOÑO', 1.5, { weight: 700 });
     title.position.set(-24, 0.03, 22.7);
     const revision = silkLabel('REV 2026 · UNIVALLE', 0.9);
     revision.position.set(28, 0.03, 22.8);
@@ -261,12 +274,12 @@ export class BoardEngine {
     this.uniforms.uTime.value = this.time;
 
     this.moveCamera(dt);
-    const active = STOPS[Math.round(this.shown)];
-    this.uniforms.uActive.value = NETS[active.id] ?? -1;
+    const active: PartId | null = this.focus ?? this.sectionPart();
+    this.uniforms.uActive.value = active ? (NETS[active] ?? -1) : -1;
     for (const part of this.parts) {
       const reach = part.group.position.x - POWER_ORIGIN[0];
       const power = Math.min(1, Math.max(0, (front.value - reach) / 4));
-      part.update({ t: this.time, dt, power, active: part.id === active.id, state });
+      part.update({ t: this.time, dt, power, active: part.id === active, state });
     }
     this.statusLeds.forEach((led) => {
       const reach = led.group.position.x - POWER_ORIGIN[0];
@@ -286,33 +299,40 @@ export class BoardEngine {
     }
   }
 
+  /** El chip central representa la sección "Quién soy". */
+  private sectionPart(): PartId | null {
+    return SECTIONS[Math.round(this.progress)] === 'about' ? 'about' : null;
+  }
+
+  private desiredPose(wide: boolean): Pose {
+    if (this.focus) return toPose(PROJECT_VIEWS[this.focus], wide);
+    const i = Math.min(SECTIONS.length - 2, Math.floor(this.progress));
+    const a = toPose(sectionView(SECTIONS[i], this.group), wide);
+    const b = toPose(sectionView(SECTIONS[i + 1], this.group), wide);
+    return a.map((value, k) => value + (b[k] - value) * (this.progress - i));
+  }
+
   private moveCamera(dt: number): void {
-    const ease = this.options.reducedMotion ? 1 : 1 - Math.exp(-dt * 7);
-    this.shown += (this.progress - this.shown) * ease;
-    const i = Math.min(STOPS.length - 2, Math.floor(this.shown));
-    const f = this.shown - i;
-    const a = STOPS[i];
-    const b = STOPS[i + 1];
-    const mix = (p: number, q: number) => p + (q - p) * f;
+    const { reducedMotion } = this.options;
     const wide = this.width >= 900;
+    const desired = this.desiredPose(wide);
+    const ease = reducedMotion || !this.pose ? 1 : 1 - Math.exp(-dt * (this.focus ? 3.6 : 5));
+    const from = this.pose ?? desired;
+    const pose = from.map((value, k) => value + (desired[k] - value) * ease);
+    this.pose = pose;
+    const [x, y, z, reach, turn, height, offset] = pose;
     // En pantallas verticales la cámara se aleja para que la pieza quepa a lo ancho.
     const fit = wide ? 1 : Math.max(1, 1.24 / Math.sqrt(this.camera.aspect));
-    const travel = Math.hypot(b.target[0] - a.target[0], b.target[2] - a.target[2]);
-    const lift = Math.sin(f * Math.PI) * Math.min(14, travel * 0.35);
-    const distance = (mix(this.stopDistance(a, wide), this.stopDistance(b, wide)) + lift) * fit;
+    const distance = reach * fit;
     const fog = this.scene.fog as THREE.Fog;
     fog.near = distance + 8;
     fog.far = distance * 2 + 50;
 
-    this.tilt.lerp(this.pointer, this.options.reducedMotion ? 0 : 1 - Math.exp(-dt * 4));
-    const sway = this.options.reducedMotion ? 0 : Math.sin(this.time * 0.25) * 2.5;
-    const azimuth = rad(mix(a.azimuth, b.azimuth) + this.tilt.x * 7 + sway);
-    const elevation = rad(Math.max(14, mix(a.elevation, b.elevation) - this.tilt.y * 5));
-    this.look.set(
-      mix(a.target[0], b.target[0]),
-      mix(a.target[1], b.target[1]),
-      mix(a.target[2], b.target[2]),
-    );
+    this.tilt.lerp(this.pointer, reducedMotion ? 0 : 1 - Math.exp(-dt * 4));
+    const sway = reducedMotion ? 0 : Math.sin(this.time * 0.25) * 2.5;
+    const azimuth = rad(turn + this.tilt.x * 7 + sway);
+    const elevation = rad(Math.max(14, height - this.tilt.y * 5));
+    this.look.set(x, y, z);
     this.position.set(
       Math.sin(azimuth) * Math.cos(elevation),
       Math.sin(elevation),
@@ -321,20 +341,23 @@ export class BoardEngine {
     this.camera.position.copy(this.look).addScaledVector(this.position, distance);
     this.camera.lookAt(this.look);
     // El texto ocupa la izquierda (o la parte baja en el celular): la pieza se corre al otro lado.
-    const centered = this.offsetWeight(a, b, f);
-    const x = wide ? -0.18 * this.width * centered : 0;
-    const y = wide ? 0 : 0.24 * this.height * centered;
-    this.camera.setViewOffset(this.width, this.height, x, y, this.width, this.height);
+    this.camera.setViewOffset(
+      this.width,
+      this.height,
+      wide ? -0.18 * this.width * offset : 0,
+      wide ? 0 : 0.24 * this.height * offset,
+      this.width,
+      this.height,
+    );
   }
+}
 
-  private stopDistance(stop: Stop, wide: boolean): number {
-    return wide ? stop.distance : (stop.narrowDistance ?? stop.distance);
-  }
+/** x, y, z, distancia, giro, altura y desplazamiento. */
+type Pose = number[];
 
-  private offsetWeight(a: Stop, b: Stop, f: number): number {
-    const weight = (s: Stop) => (s.id === 'contact' ? 0.5 : 1);
-    return weight(a) + (weight(b) - weight(a)) * f;
-  }
+function toPose(view: View, wide: boolean): Pose {
+  const distance = wide ? view.distance : (view.narrowDistance ?? view.distance);
+  return [...view.target, distance, view.azimuth, view.elevation, view.offset];
 }
 
 const rad = THREE.MathUtils.degToRad;

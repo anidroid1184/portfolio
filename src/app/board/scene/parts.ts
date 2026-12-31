@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BoardState } from '../board-state';
-import type { StopId } from '../stops';
+import type { PartId } from '../stops';
 import { RobotCar, drumTemperature, hopperRateOfRise, hopperTemperature } from '../sim';
 import { Batch, Display, Glow, Led, Materials, silkLabel, silkOutline } from './kit';
 
@@ -15,7 +15,7 @@ export interface Frame {
 }
 
 export interface Part {
-  id: StopId;
+  id: PartId;
   group: THREE.Group;
   update(frame: Frame): void;
 }
@@ -54,7 +54,7 @@ const mcu: Builder = (m) => {
     }
   }
   const group = b.build(m);
-  const name = silkLabel('VALENCIA', 1.5, { weight: 700, stretch: 'normal' });
+  const name = silkLabel('VALENCIA', 1.5, { weight: 700 });
   name.position.set(0, 1.215, -0.7);
   const code = silkLabel('J. SEBASTIÁN · CARTAGO, CO', 0.55, { weight: 500 });
   code.position.set(0, 1.215, 0.7);
@@ -830,7 +830,7 @@ const memories: Builder = (m) => {
   };
 };
 
-const PLACEMENT: readonly { id: StopId; at: [number, number]; build: Builder }[] = [
+const PLACEMENT: readonly { id: PartId; at: [number, number]; build: Builder }[] = [
   { id: 'about', at: [0, 0], build: mcu },
   { id: 'roaster', at: [-22, -16], build: roaster },
   { id: 'pid', at: [-6, -16.5], build: pid },
