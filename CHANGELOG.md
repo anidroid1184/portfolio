@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The README is now in English.
 
+### Security
+
+- Automatic checks on every change: commit messages, versions, secrets, packages with known vulnerabilities and code analysis.
+- Angular 22 and newer packages, which fix 66 reports of known vulnerabilities, almost all in the tools that build the site.
+
 ## [0.5.0] - 2027-01-01
 
 ### Changed

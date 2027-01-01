@@ -59,6 +59,10 @@ npm run build  # output in dist/
 
 The page will be at `https://your-username.github.io/repository-name/`.
 
+## Contributing and security
+
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## Roadmap
 
 - [ ] Keep improving the design.
