@@ -1,67 +1,67 @@
-# Portafolio de Juan Sebastián Valencia Londoño
+# Juan Sebastián Valencia Londoño's portfolio
 
-Portafolio personal presentado como una placa de circuito en 3D. Cada componente es un proyecto y funciona: el horno sigue un lazo PID, el carro esquiva obstáculos y los ocho LED muestran un byte que se puede cambiar.
+A personal portfolio presented as a 3D circuit board. Each component is a project, and it works: the oven follows a PID loop, the car avoids obstacles and the eight LEDs show a byte you can change.
 
-**En línea:** https://anidroid1184.github.io/portfolio/
+**Live:** https://anidroid1184.github.io/portfolio/
 
-![Portada del portafolio](docs/captura.jpg)
+![Portfolio home](docs/captura.jpg)
 
-## Por qué existe
+## Why it exists
 
-Un portafolio de ingeniería electrónica debería sentirse como electrónica. En vez de una lista de enlaces, los proyectos son piezas de una misma placa que se pueden tocar, y cada uno explica qué hace, cómo está hecho y en qué estado va.
+An electronics engineering portfolio should feel like electronics. Instead of a list of links, the projects are parts of a single board that you can touch, and each one explains what it does, how it is made and where it stands.
 
-## Qué hace
+## What it does
 
-- Diseño minimalista: fondo claro, una sola tipografía y la placa como único objeto 3D. El color lo ponen los proyectos.
-- Menú fijo con cuatro secciones: experiencia, proyectos, sobre mí y contacto. En el celular queda abajo, al alcance del pulgar.
-- Cada proyecto se muestra con una imagen suya: los nuevos primero, con su demo a un toque, y luego electrónica y otros. Cada detalle dice qué hace, cómo está hecho y en qué estado va. Al abrir uno, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
-- Cada detalle tiene su propio enlace, por ejemplo `/portfolio/#pid`.
-- El monitor serial, en Contacto, controla la placa: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Escribe `help` para ver todas las órdenes.
-- Español e inglés.
-- Respeta la preferencia de movimiento reducido y sigue siendo legible si el navegador no tiene WebGL.
+- Minimalist design: a light background, a single typeface and the board as the only 3D object. The projects bring the color.
+- A fixed menu with four sections: experience, projects, about me and contact. On a phone it sits at the bottom, within reach of the thumb.
+- Each project is shown with its own image: the new ones first, with their demo one tap away, then electronics and others. Each detail says what it does, how it is made and where it stands. When you open one, the camera flies to its component and the detail appears. You can also tap the component on the board.
+- Each detail has its own link, for example `/portfolio/#pid`.
+- The serial monitor, in Contact, controls the board: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Type `help` to see every command.
+- Spanish and English.
+- It respects the reduced motion preference, and stays readable if the browser has no WebGL.
 
-## Instalar y ejecutar
+## Install and run
 
-Necesitas [Git](https://git-scm.com) y [Node.js](https://nodejs.org) 22.
+You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.
 
 ```bash
 git clone https://github.com/anidroid1184/portfolio.git
 cd portfolio
 npm ci
 npm start      # http://localhost:4200
-npm test       # pruebas con Vitest
-npm run build  # queda en dist/
+npm test       # tests with Vitest
+npm run build  # output in dist/
 ```
 
-## Dónde está cada cosa
+## Where everything is
 
-| Ruta                            | Contenido                                              |
-| ------------------------------- | ------------------------------------------------------ |
-| `src/app/content/projects.ts`   | Proyectos, textos y enlaces en los dos idiomas         |
-| `src/app/content/profile.ts`    | Perfil, experiencia, contacto y textos de la interfaz  |
-| `src/app/board/stops.ts`        | Secciones y vista de la cámara para cada proyecto      |
-| `src/app/board/sim.ts`          | Simulaciones: PID, carro, tueste y operaciones de byte |
-| `src/app/board/scene/parts.ts`  | Modelos 3D de cada componente                          |
-| `src/app/board/scene/layout.ts` | Pistas entre los componentes y el chip central         |
-| `src/app/monitor/`              | Monitor serial y sus órdenes                           |
+| Path                            | Contents                                                   |
+| ------------------------------- | ---------------------------------------------------------- |
+| `src/app/content/projects.ts`   | Projects, texts and links in both languages                |
+| `src/app/content/profile.ts`    | Profile, experience, contact and interface texts           |
+| `src/app/board/stops.ts`        | Sections and the camera view for each project              |
+| `src/app/board/sim.ts`          | Simulations: PID, car, coffee roasting and byte operations |
+| `src/app/board/scene/parts.ts`  | 3D models of each component                                |
+| `src/app/board/scene/layout.ts` | Traces between the components and the central chip         |
+| `src/app/monitor/`              | Serial monitor and its commands                            |
 
-## Agregar un proyecto
+## Add a project
 
-- **A la lista "Más proyectos":** agrega un elemento a `BOM` en `projects.ts`.
-- **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su modelo en `parts.ts`, su pista en `layout.ts` y su imagen de 1200 × 750 en `public/img/<id>.webp`.
+- **To the "More projects" list:** add an item to `BOM` in `projects.ts`.
+- **With its own component:** add the project to `GROUPS`, its view in `stops.ts`, its model in `parts.ts`, its trace in `layout.ts` and its 1200 × 750 image in `public/img/<id>.webp`.
 
-## Haz tu propia versión
+## Make your own version
 
-1. Haz un fork y activa los flujos en la pestaña **Actions**.
-2. Cambia los textos de `profile.ts` y `projects.ts`, y las imágenes de `public/`.
-3. Haz push a `main`. GitHub Actions compila la página y la deja en la rama `gh-pages`.
-4. En **Settings > Pages**, elige **Deploy from a branch**, la rama `gh-pages` y la carpeta `/ (root)`.
+1. Fork the repository and enable workflows in the **Actions** tab.
+2. Change the texts in `profile.ts` and `projects.ts`, and the images in `public/`.
+3. Push to `main`. GitHub Actions builds the page and leaves it in the `gh-pages` branch.
+4. In **Settings > Pages**, choose **Deploy from a branch**, the `gh-pages` branch and the `/ (root)` folder.
 
-La página queda en `https://tu-usuario.github.io/nombre-del-repositorio/`.
+The page will be at `https://your-username.github.io/repository-name/`.
 
-## Planes a futuro
+## Roadmap
 
-- [ ] Seguir mejorando el diseño.
-- [ ] Sumar los proyectos nuevos y sus demos a medida que salgan.
+- [ ] Keep improving the design.
+- [ ] Add new projects and their demos as they come out.
 
-Hecho con Angular y [three.js](https://threejs.org).
+Made with Angular and [three.js](https://threejs.org).
