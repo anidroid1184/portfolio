@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { BoardState } from './board-state';
 import type { BoardEngine } from './scene/engine';
-import { GroupId, PartId, ProjectId, SECTIONS, stopProgress } from './stops';
+import { PartId, ProjectId } from './stops';
 
 /** Fondo 3D fijo. Carga three.js aparte para que el texto aparezca de inmediato. */
 @Component({
@@ -38,7 +38,6 @@ import { GroupId, PartId, ProjectId, SECTIONS, stopProgress } from './stops';
   `,
 })
 export class Board implements AfterViewInit, OnDestroy {
-  readonly group = input<GroupId>('new');
   readonly project = input<ProjectId | null>(null);
   readonly picked = output<PartId>();
 
@@ -51,10 +50,8 @@ export class Board implements AfterViewInit, OnDestroy {
 
   constructor() {
     effect(() => {
-      // Se leen antes de usar el motor: así el efecto los sigue aunque aún no haya cargado.
-      const group = this.group();
+      // Se lee antes de usar el motor: así el efecto lo sigue aunque aún no haya cargado.
       const project = this.project();
-      this.engine?.setGroup(group);
       this.engine?.setFocus(project);
     });
   }
@@ -74,7 +71,7 @@ export class Board implements AfterViewInit, OnDestroy {
     try {
       const [{ BoardEngine }] = await Promise.all([
         import('./scene/engine'),
-        document.fonts?.load('600 40px "Funnel Display Variable"'),
+        document.fonts?.load('600 40px "Mona Sans Variable"'),
         document.fonts?.load('700 40px "JetBrains Mono"'),
       ]);
       if (this.cleanup.signal.aborted) return;
@@ -88,7 +85,6 @@ export class Board implements AfterViewInit, OnDestroy {
       this.state.sceneAvailable.set(false);
       return;
     }
-    this.engine.setGroup(this.group());
     this.engine.setFocus(this.project());
     this.listen(canvas);
     this.engine.start();
@@ -97,7 +93,7 @@ export class Board implements AfterViewInit, OnDestroy {
 
   private listen(canvas: HTMLCanvasElement): void {
     const signal = this.cleanup.signal;
-    const update = () => this.updateProgress();
+    const update = () => this.engine?.setVisible(scrollY < innerHeight);
     addEventListener('scroll', update, { passive: true, signal });
     addEventListener(
       'pointermove',
@@ -122,13 +118,5 @@ export class Board implements AfterViewInit, OnDestroy {
     this.resizeObserver.observe(canvas);
     this.resizeObserver.observe(document.body);
     update();
-  }
-
-  private updateProgress(): void {
-    const spans = SECTIONS.map((id) => {
-      const rect = document.getElementById(id)?.getBoundingClientRect();
-      return { top: rect?.top ?? 0, bottom: rect?.bottom ?? 0 };
-    });
-    this.engine?.setProgress(stopProgress(spans, innerHeight));
   }
 }

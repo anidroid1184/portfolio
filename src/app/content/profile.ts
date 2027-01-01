@@ -9,21 +9,15 @@ export const LINKS = {
 const both = (value: string): Text => ({ es: value, en: value });
 
 export const UI = {
-  home: { es: 'Inicio', en: 'Home' },
   aboutShort: { es: 'Sobre mí', en: 'About' },
   work: { es: 'Trabajo e investigación', en: 'Work and research' },
   study: { es: 'Formación', en: 'Education' },
-  projectsText: {
-    es: 'Toca una tarjeta para ver qué hace cada proyecto y cómo está hecho.',
-    en: 'Tap a card to see what each project does and how it is made.',
-  },
   does: { es: 'Qué hace', en: 'What it does' },
   how: { es: 'Cómo está hecho', en: 'How it is made' },
   status: { es: 'Estado', en: 'Status' },
   moreText: { es: 'Otros repositorios', en: 'Other repositories' },
   previous: { es: 'Anterior', en: 'Previous' },
   next: { es: 'Siguiente', en: 'Next' },
-  open: { es: 'Ver', en: 'See' },
   skip: { es: 'Saltar al contenido', en: 'Skip to content' },
   projects: { es: 'Proyectos', en: 'Projects' },
   experience: { es: 'Experiencia', en: 'Experience' },
@@ -33,17 +27,8 @@ export const UI = {
     es: 'Ingeniería electrónica, firmware y el software que los conecta.',
     en: 'Electronics engineering, firmware and the software that connects them.',
   },
-  intro: {
-    es: 'La placa del fondo es mi portafolio: cada componente es un proyecto. Toca uno para abrirlo.',
-    en: 'The board behind this text is my portfolio: each component is a project. Tap one to open it.',
-  },
-  introFlat: {
-    es: 'Cada proyecto incluye su código y, si está en línea, su demo.',
-    en: 'Each project links to its code and, when it is online, its demo.',
-  },
-  seeExperience: { es: 'Ver experiencia', en: 'See experience' },
   seeProjects: { es: 'Ver proyectos', en: 'See projects' },
-  about: { es: 'Quién soy', en: 'About me' },
+  about: { es: 'Sobre mí', en: 'About me' },
   aboutText: {
     es: 'Soy Juan Sebastián, estudiante de décimo semestre de Ingeniería Electrónica en la Universidad del Valle. Me enfoco en electrónica y sistemas embebidos: circuitos, sensores, control y firmware. También construyo los backends y las interfaces que llevan esos datos a las personas.',
     en: 'I’m Juan Sebastián, a tenth-semester Electronics Engineering student at Universidad del Valle. I focus on electronics and embedded systems: circuits, sensors, control and firmware. I also build the backends and interfaces that bring that data to people.',
@@ -60,7 +45,7 @@ export const UI = {
     es: '¿Tienes un circuito, un sensor o una idea por armar? Escríbeme.',
     en: 'Do you have a circuit, a sensor or an idea to build? Write to me.',
   },
-  write: { es: 'Escribir un correo', en: 'Send an email' },
+  write: { es: 'Escribirme', en: 'Write to me' },
   copy: { es: 'Copiar dirección', en: 'Copy address' },
   copied: { es: 'Dirección copiada', en: 'Address copied' },
   copyFailed: { es: 'No se pudo copiar', en: 'Could not copy' },

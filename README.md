@@ -12,10 +12,11 @@ Un portafolio de ingeniería electrónica debería sentirse como electrónica. E
 
 ## Qué hace
 
-- Cinco secciones con menú fijo: inicio, experiencia, proyectos, sobre mí y contacto.
-- Los proyectos van en tarjetas: los nuevos primero, con su demo a un toque, y luego electrónica y otros. Cada detalle dice qué hace, cómo está hecho y en qué estado va. Al abrir una, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
+- Diseño minimalista: fondo claro, una sola tipografía y la placa como único objeto 3D. El color lo ponen los proyectos.
+- Menú fijo con cuatro secciones: experiencia, proyectos, sobre mí y contacto. En el celular queda abajo, al alcance del pulgar.
+- Cada proyecto se muestra con una imagen suya: los nuevos primero, con su demo a un toque, y luego electrónica y otros. Cada detalle dice qué hace, cómo está hecho y en qué estado va. Al abrir uno, la cámara vuela a su componente y aparece el detalle. También se puede tocar el componente en la placa.
 - Cada detalle tiene su propio enlace, por ejemplo `/portfolio/#pid`.
-- El monitor serial controla la placa: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Escribe `help` para ver todas las órdenes.
+- El monitor serial, en Contacto, controla la placa: `led off`, `temp 180`, `byte 0xA5`, `play 3`. Escribe `help` para ver todas las órdenes.
 - Español e inglés.
 - Respeta la preferencia de movimiento reducido y sigue siendo legible si el navegador no tiene WebGL.
 
@@ -38,7 +39,7 @@ npm run build  # queda en dist/
 | ------------------------------- | ------------------------------------------------------ |
 | `src/app/content/projects.ts`   | Proyectos, textos y enlaces en los dos idiomas         |
 | `src/app/content/profile.ts`    | Perfil, experiencia, contacto y textos de la interfaz  |
-| `src/app/board/stops.ts`        | Paradas de la cámara, en el orden de la página         |
+| `src/app/board/stops.ts`        | Secciones y vista de la cámara para cada proyecto      |
 | `src/app/board/sim.ts`          | Simulaciones: PID, carro, tueste y operaciones de byte |
 | `src/app/board/scene/parts.ts`  | Modelos 3D de cada componente                          |
 | `src/app/board/scene/layout.ts` | Pistas entre los componentes y el chip central         |
@@ -47,7 +48,7 @@ npm run build  # queda en dist/
 ## Agregar un proyecto
 
 - **A la lista "Más proyectos":** agrega un elemento a `BOM` en `projects.ts`.
-- **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su dibujo en `signal-art.ts` y su modelo en `parts.ts` y su pista en `layout.ts`.
+- **Con su propio componente:** agrega el proyecto a `GROUPS`, su vista en `stops.ts`, su modelo en `parts.ts`, su pista en `layout.ts` y su imagen de 1200 × 750 en `public/img/<id>.webp`.
 
 ## Haz tu propia versión
 

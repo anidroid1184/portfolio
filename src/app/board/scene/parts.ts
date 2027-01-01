@@ -177,7 +177,7 @@ const pid: Builder = (m) => {
     512,
     146,
     (ctx, w, h) => {
-      ctx.fillStyle = '#9fd63f';
+      ctx.fillStyle = '#dfe6e4';
       ctx.fillRect(0, 0, w, h);
       ctx.font = `700 40px ${MONO}`;
       row(ctx, `Set: ${reading.setpoint}C`, 14);
@@ -395,7 +395,7 @@ const audio: Builder = (m) => {
   const caps = [0, 1, 2, 3, 4].map((i) => {
     const button = new THREE.Mesh(
       new THREE.CylinderGeometry(0.45, 0.45, 0.5, 24),
-      new THREE.MeshStandardMaterial({ color: 0xe2701f, emissive: 0xff7a1f, emissiveIntensity: 0 }),
+      new THREE.MeshStandardMaterial({ color: 0xe8391c, emissive: 0xff5a2f, emissiveIntensity: 0 }),
     );
     button.position.set(-4.4 + i * 2.2, 0.75, 3.6);
     group.add(button);
@@ -853,7 +853,7 @@ const solar: Builder = (m) => {
   const cells = new THREE.InstancedMesh(
     new THREE.BoxGeometry(1.7, 0.06, 1.7),
     new THREE.MeshPhysicalMaterial({
-      color: 0x12296b,
+      color: 0x141a22,
       roughness: 0.18,
       metalness: 0.55,
       clearcoat: 1,

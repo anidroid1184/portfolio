@@ -89,23 +89,23 @@ export const GROUPS: ProjectGroup[] = [
         },
         does: [
           {
-            es: '8 niveles con 30 lecciones, 7 prácticas y 8 repasos',
-            en: '8 levels with 30 lessons, 7 exercises and 8 reviews',
+            es: '8 niveles con 30 lecciones, 17 prácticas y 8 repasos',
+            en: '8 levels with 30 lessons, 17 exercises and 8 reviews',
           },
           {
-            es: 'Editor ladder con temporizadores, contadores y cinco máquinas para controlar',
-            en: 'Ladder editor with timers, counters and five machines to control',
+            es: 'Tablero 3D para cablear fuente, PLC, sensores, motor y cilindro',
+            en: 'A 3D panel for wiring the supply, PLC, sensors, motor and cylinder',
           },
           {
-            es: 'Perfiles locales que guardan el avance de cada persona',
-            en: 'Local profiles that keep each person’s progress',
+            es: 'Editor ladder con temporizadores, contadores y cinco máquinas en 3D',
+            en: 'Ladder editor with timers, counters and five 3D machines',
           },
         ],
         how: {
           es: 'El motor repite el ciclo de scan de un PLC: lee entradas, resuelve el diagrama y escribe salidas. JavaScript puro, sin servidor.',
           en: 'The engine repeats a PLC scan cycle: read inputs, solve the diagram, write outputs. Plain JavaScript, no server.',
         },
-        stack: ['JavaScript', 'Ladder', 'SVG'],
+        stack: ['JavaScript', 'Ladder', 'three.js', 'SVG'],
         code: GH + 'openplc-lab',
         demo: PAGES + 'openplc-lab/',
         status: {
@@ -117,31 +117,35 @@ export const GROUPS: ProjectGroup[] = [
         id: 'embedded',
         ref: 'D1–D8',
         name: { es: 'Embedded Labs', en: 'Embedded Labs' },
-        tagline: { es: 'Mira moverse cada bit', en: 'Watch every bit move' },
+        tagline: { es: 'Del primer bit a un producto', en: 'From the first bit to a product' },
         summary: {
-          es: 'Laboratorio visual y abierto para entender la programación de bajo nivel bit por bit.',
-          en: 'An open visual lab for understanding low-level programming, bit by bit.',
+          es: 'Laboratorio visual y abierto para aprender programación de bajo nivel, del primer bit a un producto completo.',
+          en: 'An open visual lab for learning low-level programming, from the first bit to a complete product.',
         },
         does: [
           {
-            es: 'Anima paso a paso AND, OR, XOR, NOT, máscaras y desplazamientos',
-            en: 'Animates AND, OR, XOR, NOT, masks and shifts step by step',
+            es: 'Ruta de 24 unidades y 124 lecciones cortas, en español e inglés',
+            en: 'A path of 24 units and 124 short lessons, in Spanish and English',
           },
           {
-            es: 'Lecciones explicadas paso a paso, en español e inglés',
-            en: 'Lessons explained step by step, in Spanish and English',
+            es: 'Simulador de ensamblador ARM y de C y Arduino, con depurador',
+            en: 'ARM assembly simulator, plus C and Arduino with a debugger',
+          },
+          {
+            es: 'Placas 3D que encienden sus pines con tu programa',
+            en: '3D boards whose pins light up with your program',
           },
         ],
         how: {
-          es: 'React y TypeScript en la interfaz; FastAPI y Postgres para lecciones y progreso, todo en Docker. La demo publicada funciona sin servidor.',
-          en: 'React and TypeScript on the front; FastAPI and Postgres for lessons and progress, all in Docker. The published demo runs without a server.',
+          es: 'React y TypeScript en la interfaz, con simuladores propios que corren en el navegador. FastAPI y Postgres para perfil y progreso. La demo publicada funciona sin servidor.',
+          en: 'React and TypeScript on the front, with custom simulators that run in the browser. FastAPI and Postgres for profile and progress. The published demo runs without a server.',
         },
-        stack: ['React', 'TypeScript', 'FastAPI', 'Postgres', 'Docker'],
+        stack: ['React', 'TypeScript', 'three.js', 'FastAPI', 'Postgres'],
         code: GH + 'embedded_labs',
         demo: PAGES + 'embedded_labs/',
         status: {
-          es: 'En desarrollo: la primera lección está completa',
-          en: 'In progress: the first lesson is complete',
+          es: 'En línea; falta el registro de estudiantes y la revisión de un experto',
+          en: 'Online; student sign-up and an expert review are pending',
         },
         widget: 'bits',
         hint: {
@@ -190,28 +194,28 @@ export const GROUPS: ProjectGroup[] = [
         name: { es: 'tx, editor de terminal', en: 'tx, terminal editor' },
         tagline: { es: 'Un editor de código en la terminal', en: 'A code editor in the terminal' },
         summary: {
-          es: 'Editor de código que vive dentro de la terminal, en un solo archivo de unos 5 MB.',
-          en: 'A code editor that lives inside the terminal, in a single file of about 5 MB.',
+          es: 'Editor de código que vive dentro de la terminal y abre al instante.',
+          en: 'A code editor that lives inside the terminal and opens instantly.',
         },
         does: [
           {
-            es: 'Explorador de archivos con iconos, colores por lenguaje y búsqueda en todo el proyecto',
-            en: 'File explorer with icons, per-language colours and project-wide search',
+            es: 'Explorador de archivos, colores por lenguaje, búsqueda y terminal integrada',
+            en: 'File explorer, per-language colours, search and a built-in terminal',
           },
           {
-            es: 'Terminal integrada y ejecución del archivo abierto con F5',
-            en: 'Built-in terminal, and F5 runs the open file',
+            es: 'Instala temas, lenguajes y snippets desde Open VSX',
+            en: 'Installs themes, languages and snippets from Open VSX',
           },
           {
-            es: 'Lee temas y snippets de VS Code, y acepta comandos propios',
-            en: 'Reads VS Code themes and snippets, and accepts custom commands',
+            es: 'Muestra el uso semanal de las herramientas de IA',
+            en: 'Shows the weekly usage of AI tools',
           },
         ],
         how: {
-          es: 'Escrito en Rust con crossterm. Las extensiones propias se programan en Rhai y el mismo código compila a WebAssembly.',
-          en: 'Written in Rust with crossterm. Custom extensions are scripted in Rhai, and the same code compiles to WebAssembly.',
+          es: 'Escrito dos veces, en Rust y en Blood, para comparar los dos lenguajes con un programa real. Solo envía a la terminal las celdas que cambian.',
+          en: 'Written twice, in Rust and in Blood, to compare both languages with a real program. It only sends the terminal the cells that change.',
         },
-        stack: ['Rust', 'crossterm', 'Rhai', 'WebAssembly'],
+        stack: ['Rust', 'Blood', 'Rhai', 'WebAssembly'],
         code: GH + 'terminal-editor',
         status: {
           es: 'Primera versión: faltan servidores de lenguaje y pantalla dividida',

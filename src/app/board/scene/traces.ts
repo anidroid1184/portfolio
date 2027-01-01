@@ -88,7 +88,7 @@ export interface CurrentUniforms {
 /** Cobre bajo la máscara por el que se ve pasar la corriente. */
 export function traceMaterial(uniforms: CurrentUniforms, origin: P): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
-    color: 0x3fa3a6,
+    color: 0x50565a,
     roughness: 0.42,
     metalness: 0.45,
     side: THREE.DoubleSide,

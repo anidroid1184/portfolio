@@ -33,22 +33,20 @@ describe('App', () => {
     expect(ids).toEqual([...SECTIONS]);
     expect(ids.indexOf('experience')).toBeLessThan(ids.indexOf('projects'));
     const links = [...page.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(SECTIONS.map((id) => '#' + id));
+    expect(links).toEqual(SECTIONS.slice(1).map((id) => '#' + id));
   });
 
-  it('muestra cada proyecto en su categoría, con dibujo y detalle', async () => {
+  it('muestra cada proyecto en su categoría, con imagen y demo', async () => {
     const { page, click, tab } = await render();
     for (const group of GROUPS) {
       await click(tab(group.tab.es));
-      const cards = [...page.querySelectorAll('.card.project')];
+      const cards = [...page.querySelectorAll('.project')];
       expect(cards.length).toBe(group.projects.length);
       for (const [i, project] of group.projects.entries()) {
         expect(cards[i].textContent).toContain(project.name.es);
-        expect(cards[i].querySelectorAll('app-signal-art svg > *').length).toBeGreaterThan(1);
+        expect(cards[i].querySelector('img')?.getAttribute('src')).toBe(`img/${project.id}.webp`);
       }
-      const demos = [...page.querySelectorAll('.card.project .demo')].map((a) =>
-        a.getAttribute('href'),
-      );
+      const demos = [...page.querySelectorAll('.project .demo')].map((a) => a.getAttribute('href'));
       expect(demos).toEqual(group.projects.flatMap((p) => p.demo ?? []));
     }
     const links = [...page.querySelectorAll('a')].map((a) => a.href);
@@ -58,7 +56,7 @@ describe('App', () => {
   it('abre el detalle, pasa al siguiente y lo cierra', async () => {
     const { fixture, page, click } = await render();
     expect(page.querySelector('.sheet')).toBeNull();
-    await click(page.querySelector('.card.project .open'));
+    await click(page.querySelector('.project .open'));
     expect(page.querySelector('.sheet h2')?.textContent).toBe(GROUPS[0].projects[0].name.es);
     expect(location.hash).toBe('#electrolingo');
     await click(page.querySelector('.sheet [aria-label="Siguiente"]'));
@@ -80,7 +78,7 @@ describe('App', () => {
 
   it('traduce la página', async () => {
     const { fixture, page } = await render();
-    expect(page.querySelector('#about h2')?.textContent).toBe('Quién soy');
+    expect(page.querySelector('#about h2')?.textContent).toBe('Sobre mí');
     TestBed.inject(I18nService).toggle();
     await fixture.whenStable();
     expect(page.querySelector('#about h2')?.textContent).toBe('About me');

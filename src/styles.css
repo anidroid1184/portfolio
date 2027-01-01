@@ -1,19 +1,13 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Verde petróleo de la placa, blanco de hoja técnica y cuatro tintas. */
-  --ground: #04252c;
-  --petrol: #0b4a54;
-  --petrol-light: #17636e;
-  --ink: #06282f;
-  --paper: #f1f7f6;
-  --soft: #46646a;
-  --mist: #b9d5d6;
-  --vermilion: #ff6a3d;
-  --yellow: #ffc83d;
-  --sky: #8adbe6;
-  --signal: #35d07f;
-  --display: 'Funnel Display Variable', system-ui, sans-serif;
+  /* Papel, tinta y el rojo de un LED. El color lo ponen los proyectos. */
+  --ground: #eceeed;
+  --tile: #e0e3e2;
+  --ink: #16191a;
+  --soft: #575e60;
+  --line: #cdd2d1;
+  --led: #e8391c;
 }
 
 *,
@@ -31,10 +25,10 @@ body {
   margin: 0;
   overflow-x: clip;
   background: var(--ground);
-  color: var(--paper);
-  font-family: 'Funnel Sans Variable', system-ui, sans-serif;
+  color: var(--ink);
+  font-family: 'Mona Sans Variable', system-ui, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .mono {
@@ -47,11 +41,11 @@ input {
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
+  outline: 2px solid var(--led);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
 }

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { BoardState } from '../board-state';
-import { GroupId, PROJECT_VIEWS, PartId, ProjectId, SECTIONS, View, sectionView } from '../stops';
+import { HOME_VIEW, PROJECT_VIEWS, PartId, ProjectId, View } from '../stops';
 import { Batch, COLORS, Led, Materials, createMaterials, silkLabel } from './kit';
 import { BOARD, NETS, POWER_ORIGIN, buildTraces } from './layout';
 import { Part, buildParts } from './parts';
@@ -16,11 +16,14 @@ export interface EngineOptions {
 
 const FULL_POWER = 100;
 
-/** Dibuja la placa y mueve la cámara según el avance de la página. */
+/** Color del fondo de la página: la placa parece apoyada sobre ella. */
+const GROUND = 0xeceeed;
+
+/** Dibuja la placa y lleva la cámara al proyecto abierto. */
 export class BoardEngine {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(32, 1, 0.5, 260);
+  private readonly camera = new THREE.PerspectiveCamera(32, 1, 0.5, 700);
   private readonly timer = new THREE.Timer();
   private readonly materials: Materials = createMaterials();
   private readonly parts: Part[];
@@ -36,8 +39,7 @@ export class BoardEngine {
   private readonly tilt = new THREE.Vector2();
   private readonly raycaster = new THREE.Raycaster();
 
-  private progress = 0;
-  private group: GroupId = 'new';
+  private visible = true;
   private focus: ProjectId | null = null;
   /** Vista que se dibuja: persigue a la deseada con suavidad. */
   private pose?: Pose;
@@ -60,8 +62,7 @@ export class BoardEngine {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.pixelRatio = Math.min(window.devicePixelRatio, 1.75);
 
-    this.scene.background = new THREE.Color(0x04252c);
-    this.scene.fog = new THREE.Fog(0x04252c, 48, 130);
+    this.scene.background = new THREE.Color(GROUND);
     this.addLights();
     this.addBoard();
     this.parts = buildParts(this.materials);
@@ -86,16 +87,12 @@ export class BoardEngine {
     this.renderer.dispose();
   }
 
-  setProgress(value: number): void {
-    this.progress = value;
+  /** Se deja de dibujar cuando el contenido tapa la placa. */
+  setVisible(visible: boolean): void {
+    this.visible = visible;
   }
 
-  /** Categoría visible en la sección de proyectos. */
-  setGroup(group: GroupId): void {
-    this.group = group;
-  }
-
-  /** Lleva la cámara a un proyecto, o la devuelve a la sección con `null`. */
+  /** Lleva la cámara a un proyecto, o la devuelve al inicio con `null`. */
   setFocus(project: ProjectId | null): void {
     this.focus = project;
   }
@@ -132,21 +129,28 @@ export class BoardEngine {
   private addLights(): void {
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.42;
+    this.scene.environmentIntensity = 0.7;
     pmrem.dispose();
-    const key = new THREE.DirectionalLight(0xfff1dc, 2.3);
+    const key = new THREE.DirectionalLight(0xffffff, 2.6);
     key.position.set(-26, 44, 24);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
-    key.shadow.camera.left = key.shadow.camera.bottom = -44;
-    key.shadow.camera.right = key.shadow.camera.top = 44;
-    key.shadow.camera.far = 120;
+    key.shadow.camera.left = key.shadow.camera.bottom = -60;
+    key.shadow.camera.right = key.shadow.camera.top = 60;
+    key.shadow.camera.far = 160;
     key.shadow.bias = -0.0006;
     key.shadow.normalBias = 0.04;
     key.shadow.radius = 3;
-    const rim = new THREE.DirectionalLight(0x86e4f2, 0.8);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.1);
     rim.position.set(30, 14, -34);
-    this.scene.add(key, rim);
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(400, 400),
+      new THREE.ShadowMaterial({ opacity: 0.16 }),
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -5;
+    floor.receiveShadow = true;
+    this.scene.add(key, rim, floor);
   }
 
   private addBoard(): void {
@@ -158,6 +162,7 @@ export class BoardEngine {
     });
     const base = new THREE.Mesh(new RoundedBoxGeometry(width, thickness, depth, 3, 0.3), mask);
     base.position.y = -thickness / 2;
+    base.castShadow = true;
     base.receiveShadow = true;
     const traces = new THREE.Mesh(
       traceGeometry(buildTraces()),
@@ -262,6 +267,7 @@ export class BoardEngine {
 
   private frame(now: number): void {
     this.timer.update(now);
+    if (!this.visible && !this.focus) return;
     const raw = this.timer.getDelta();
     const dt = Math.min(raw, 0.06);
     this.adaptQuality(raw);
@@ -274,7 +280,7 @@ export class BoardEngine {
     this.uniforms.uTime.value = this.time;
 
     this.moveCamera(dt);
-    const active: PartId | null = this.focus ?? this.sectionPart();
+    const active = this.focus;
     this.uniforms.uActive.value = active ? (NETS[active] ?? -1) : -1;
     for (const part of this.parts) {
       const reach = part.group.position.x - POWER_ORIGIN[0];
@@ -299,23 +305,10 @@ export class BoardEngine {
     }
   }
 
-  /** El chip central representa la sección "Quién soy". */
-  private sectionPart(): PartId | null {
-    return SECTIONS[Math.round(this.progress)] === 'about' ? 'about' : null;
-  }
-
-  private desiredPose(wide: boolean): Pose {
-    if (this.focus) return toPose(PROJECT_VIEWS[this.focus], wide);
-    const i = Math.min(SECTIONS.length - 2, Math.floor(this.progress));
-    const a = toPose(sectionView(SECTIONS[i], this.group), wide);
-    const b = toPose(sectionView(SECTIONS[i + 1], this.group), wide);
-    return a.map((value, k) => value + (b[k] - value) * (this.progress - i));
-  }
-
   private moveCamera(dt: number): void {
     const { reducedMotion } = this.options;
     const wide = this.width >= 900;
-    const desired = this.desiredPose(wide);
+    const desired = toPose(this.focus ? PROJECT_VIEWS[this.focus] : HOME_VIEW, wide);
     const ease = reducedMotion || !this.pose ? 1 : 1 - Math.exp(-dt * (this.focus ? 3.6 : 5));
     const from = this.pose ?? desired;
     const pose = from.map((value, k) => value + (desired[k] - value) * ease);
@@ -324,12 +317,9 @@ export class BoardEngine {
     // En pantallas verticales la cámara se aleja para que la pieza quepa a lo ancho.
     const fit = wide ? 1 : Math.max(1, 1.24 / Math.sqrt(this.camera.aspect));
     const distance = reach * fit;
-    const fog = this.scene.fog as THREE.Fog;
-    fog.near = distance + 8;
-    fog.far = distance * 2 + 50;
 
     this.tilt.lerp(this.pointer, reducedMotion ? 0 : 1 - Math.exp(-dt * 4));
-    const sway = reducedMotion ? 0 : Math.sin(this.time * 0.25) * 2.5;
+    const sway = reducedMotion ? 0 : Math.sin(this.time * 0.25) * (this.focus ? 2.5 : 6);
     const azimuth = rad(turn + this.tilt.x * 7 + sway);
     const elevation = rad(Math.max(14, height - this.tilt.y * 5));
     this.look.set(x, y, z);
@@ -344,7 +334,7 @@ export class BoardEngine {
     this.camera.setViewOffset(
       this.width,
       this.height,
-      wide ? -0.18 * this.width * offset : 0,
+      wide ? -0.2 * this.width * offset : 0,
       wide ? 0 : 0.24 * this.height * offset,
       this.width,
       this.height,

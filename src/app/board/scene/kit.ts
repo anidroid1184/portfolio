@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-/** Paleta de la placa: máscara verde petróleo, oro ENIG y serigrafía clara. */
+/** Paleta de la placa: máscara negra, oro ENIG y serigrafía clara. */
 export const COLORS = {
-  mask: 0x0a5560,
-  silk: '#f1f7f6',
+  mask: 0x17191b,
+  silk: '#e9ebea',
   glow: 0xffc23d,
 } as const;
 
@@ -20,17 +20,17 @@ export function createMaterials() {
     plastic: standard(0x17151b, 0.52),
     darkPlastic: standard(0x0b0a0e, 0.7),
     rubber: standard(0x26222c, 0.92),
-    white: standard(0xece7dc, 0.6),
-    cream: standard(0xd9c7a0, 0.6),
-    red: standard(0xb3202c, 0.5),
-    blue: standard(0x1f4fa8, 0.45),
-    green: standard(0x1f7a4d, 0.55),
-    orange: standard(0xe2701f, 0.5),
+    white: standard(0xeceeed, 0.6),
+    cream: standard(0xd9dbd8, 0.6),
+    red: standard(0x26292b, 0.5),
+    blue: standard(0x2f3437, 0.45),
+    green: standard(0x1f2224, 0.55),
+    orange: standard(0xe8391c, 0.5),
     copper: standard(0xc8713b, 0.38, 1),
     ceramic: standard(0xf6f2ea, 0.22),
     coffee: standard(0x3a1a0b, 0.3),
     milk: standard(0xe9cda4, 0.4),
-    tan: standard(0xb98a5b, 0.6),
+    tan: standard(0x8d8778, 0.6),
   };
 }
 export type Materials = ReturnType<typeof createMaterials>;
@@ -102,7 +102,7 @@ export function silkLabel(
   const px = 96;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  const font = `${weight} ${px}px "Funnel Display Variable", sans-serif`;
+  const font = `${weight} ${px}px "Mona Sans Variable", sans-serif`;
   ctx.font = font;
   canvas.width = Math.ceil(ctx.measureText(text).width) + 16;
   canvas.height = px * 1.25;

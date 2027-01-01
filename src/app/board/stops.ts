@@ -35,34 +35,15 @@ export interface View {
   offset: number;
 }
 
-const GROUP_VIEWS: Record<GroupId, View> = {
-  new: { target: [6, 0, 12], distance: 42, azimuth: -20, elevation: 36, offset: 0 },
-  hardware: { target: [2, 0, -12], distance: 46, azimuth: 18, elevation: 38, offset: 0 },
-  more: { target: [14, 0, 0], distance: 24, azimuth: 30, elevation: 44, offset: 0 },
+/** La placa completa, como objeto, en el inicio. */
+export const HOME_VIEW: View = {
+  target: [0, 0, 0],
+  distance: 150,
+  narrowDistance: 182,
+  azimuth: 28,
+  elevation: 42,
+  offset: 1,
 };
-
-/** Vista de cada sección; la de proyectos depende de la categoría elegida. */
-export function sectionView(id: SectionId, group: GroupId): View {
-  switch (id) {
-    case 'top':
-      return {
-        target: [2, 0, 0],
-        distance: 50,
-        narrowDistance: 36,
-        azimuth: 26,
-        elevation: 36,
-        offset: 1,
-      };
-    case 'experience':
-      return { target: [-6, 0, 4], distance: 44, azimuth: -32, elevation: 32, offset: 0 };
-    case 'projects':
-      return GROUP_VIEWS[group];
-    case 'about':
-      return { target: [0, 0.5, 0], distance: 24, azimuth: -24, elevation: 38, offset: 1 };
-    case 'contact':
-      return { target: [0, 0, 0], distance: 58, azimuth: 0, elevation: 58, offset: 0 };
-  }
-}
 
 export const PROJECT_VIEWS: Record<ProjectId, View> = {
   roaster: { target: [-22, 3, -16], distance: 25, azimuth: 16, elevation: 26, offset: 1 },
@@ -78,25 +59,3 @@ export const PROJECT_VIEWS: Record<ProjectId, View> = {
   tx: { target: [-10.4, 1.9, 0.2], distance: 17, azimuth: -18, elevation: 30, offset: 1 },
   solar: { target: [-20, 1.8, 0], distance: 23, azimuth: 30, elevation: 32, offset: 1 },
 };
-
-/** Tramo de la página en el que una sección llena la pantalla. */
-export interface Span {
-  top: number;
-  bottom: number;
-}
-
-/**
- * Posición continua en la lista de secciones. La cámara se queda quieta mientras
- * una sección llena la pantalla y viaja cuando dos secciones la comparten.
- */
-export function stopProgress(spans: readonly Span[], viewportHeight: number): number {
-  for (let i = 0; i < spans.length - 1; i++) {
-    const boundary = spans[i].bottom;
-    if (boundary >= viewportHeight) return i;
-    if (boundary > 0) {
-      const t = 1 - boundary / viewportHeight;
-      return i + t * t * (3 - 2 * t);
-    }
-  }
-  return Math.max(0, spans.length - 1);
-}

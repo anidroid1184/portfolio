@@ -13,8 +13,6 @@ import { AudioService } from './board/audio.service';
 import { Board } from './board/board';
 import { BoardState } from './board/board-state';
 import { GroupId, PartId, ProjectId, SECTIONS, SectionId } from './board/stops';
-import { CardFx } from './cards/card-fx';
-import { SignalArt } from './cards/signal-art';
 import { JOBS, LINKS, ROBOT_STATES, SKILLS, UI } from './content/profile';
 import { BOM, GROUPS, PROJECTS, Text } from './content/projects';
 import { I18nService } from './core/services/i18n/i18n.service';
@@ -28,7 +26,7 @@ const isSection = (id: string): id is SectionId => (SECTIONS as readonly string[
 
 @Component({
   selector: 'app-root',
-  imports: [Board, CardFx, Monitor, SignalArt],
+  imports: [Board, Monitor],
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: { '(document:keydown.escape)': 'closeProject()' },
@@ -51,7 +49,6 @@ export class App {
   protected readonly bits = [7, 6, 5, 4, 3, 2, 1, 0];
   protected readonly tracks = [0, 1, 2, 3, 4];
   protected readonly sections: { id: SectionId; label: Text }[] = [
-    { id: 'top', label: UI.home },
     { id: 'experience', label: UI.experience },
     { id: 'projects', label: UI.projects },
     { id: 'about', label: UI.aboutShort },
